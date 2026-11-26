@@ -8,7 +8,8 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
 #appbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:10px;align-items:center;padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:#0b1622;border-top:1px solid #15405a;font:600 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:#7fa3b5;text-transform:uppercase}
 #appbar button{all:unset;cursor:pointer;color:#060b12;background:#22d3ee;padding:5px 10px}</style>
-</head><body><title>Observatorio de Inversión MERPAZ</title>
+</head><body><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Observatorio de Inversión MERPAZ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -170,9 +171,9 @@ footer a{color:var(--accent)}
 
 <script id="datos" type="application/json">
 {
- "corte": "2026-11-24",
- "generado": "2026-11-25 07:55 (hora Ecuador)",
- "contexto": "El lunes 23 Wall Street rebotó con fuerza: el S&P 500 subió 4,73% a 7.237,17, el Nasdaq 6,51% y el Dow 3,01%, después de que Nvidia se disparara 31,48% al volver Jensen Huang como CEO; el martes 24 la tecnología volvió a caer (-3,26%: Nvidia -5,86%, AMD -8,86%, Micron -11,01% y Anthropic -6,54% a 81,90, bajo su precio de salida de 83) y el S&P 500 cedió 0,50% a 7.201,09 y el Nasdaq 1,48% a 23.733,54, mientras el Dow ganó 0,85% y cerró sobre 50.000 por primera vez (50.018,70), con la salud (+2,95%) y el consumo básico (+1,66%) al frente. El VIX bajó a 26,36 (35,89 el viernes), el spread high yield retrocedió a 3,63% el 23-nov tras tocar 3,76% el 20-nov, el Tesoro a 10 años quedó en 4,90% y el oro siguió cayendo (-2,64% a 3.555); la confianza del consumidor saltó a 103,3 y John Williams (Fed de Nueva York) apoyó un alza en diciembre: CME da ≈95% a 25 pb el 9-dic. En Ecuador el riesgo país subió a 631 pb el 24-nov (BCE), máximo del año y 111 pb más que el 12-nov, aunque los bonos se mantuvieron estables el 23-nov (2035 en 81,69). Próximo evento: hoy miércoles 25 salen el PIB del tercer trimestre (segunda estimación), la inflación PCE de octubre y el Libro Beige (14:00, hora de Nueva York); el jueves 26 el mercado cierra por Acción de Gracias y el viernes 27 opera hasta las 13:00.",
+ "corte": "2026-11-25",
+ "generado": "2026-11-26 07:46 (hora Ecuador)",
+ "contexto": "El miércoles 25 Wall Street se recuperó desde fuertes caídas: el Dow llegó a perder más de 1.100 puntos y cerró +0,33% en 50.182,95, mientras el S&P 500 cedió 0,25% a 7.182,78 (tras caer 3,2% en el día) y el Nasdaq 0,62% a 23.585,80, con Nvidia -3,91% (-27% en noviembre) y la tecnología como peor sector (-0,83%); las pequeñas y medianas subieron (Russell 2000 +0,71%) y 370 empresas del S&P 500 terminaron en alza. La inflación PCE de octubre subió a 3,8% anual y la subyacente a 3,3% (sobre el 3,2% esperado), el PIB del tercer trimestre se revisó a 4,3% y CME da 97,8% a un alza de 25 pb el 9-dic; aun así el Tesoro a 10 años bajó a 4,85% por compra de refugio, el VIX subió a 28,29, el oro cayó a 3.534,70 y el Brent saltó 3,51% a 94,61 por el ataque hutí a Ras Tanura. El spread high yield se abrió a 3,72% el 24-nov (FRED) y en Ecuador el riesgo país sigue en 631 pb (24-nov), máximo del año; los bonos no tienen dato nuevo desde el 23-nov. Próximo evento: hoy jueves 26 la bolsa cierra por Acción de Gracias; el viernes 27 opera hasta las 13:00 (hora de Nueva York) con la balanza comercial de bienes e inventarios a las 8:30, y la Fed decide el 9 de diciembre.",
  "series": {
   "sp500": {
    "n": "S&P 500",
@@ -203,7 +204,8 @@ footer a{color:var(--accent)}
     "11-19",
     "11-20",
     "11-23",
-    "11-24"
+    "11-24",
+    "11-25"
    ],
    "v": [
     7663.43,
@@ -229,11 +231,12 @@ footer a{color:var(--accent)}
     7175.83,
     6910.39,
     7237.17,
-    7201.09
+    7201.09,
+    7182.78
    ],
-   "dia": -0.5,
-   "ytd": 5.1,
-   "fuente": "Zacks / Capp Notes"
+   "dia": -0.25,
+   "ytd": 4.8,
+   "fuente": "Capp Notes / Motley Fool"
   },
   "nasdaq": {
    "n": "Nasdaq Composite",
@@ -265,7 +268,8 @@ footer a{color:var(--accent)}
     "11-19",
     "11-20",
     "11-23",
-    "11-24"
+    "11-24",
+    "11-25"
    ],
    "v": [
     27599.89,
@@ -292,12 +296,13 @@ footer a{color:var(--accent)}
     23879.2,
     22617.73,
     24089.56,
-    23733.54
+    23733.54,
+    23585.8
    ],
-   "dia": -1.48,
-   "ytd": 2.1,
-   "nota": "Máximo histórico 27.599,89 el 6-oct. 23-nov: +6,51% (Nvidia +31,48% al volver Jensen Huang como CEO); 24-nov: -1,48%, ≈14% bajo el máximo. Nvidia -5,86%, AMD -8,86%, Micron -11,01%, Anthropic -6,54% a 81,90 (bajo su precio de salida de 83) el 24-nov",
-   "fuente": "Zacks / Capp Notes"
+   "dia": -0.62,
+   "ytd": 1.5,
+   "nota": "Máximo histórico 27.599,89 el 6-oct. 25-nov: -0,62% a 23.585,80 (llegó a caer 4,6% en el día), ≈14,5% bajo el máximo. Nvidia -3,91% a 149,30 (-27% en noviembre; S&P puso su calificación AA en revisión negativa); Anthropic +1,07% a 82,79, aún bajo su precio de salida de 83",
+   "fuente": "Capp Notes / Motley Fool"
   },
   "dow": {
    "n": "Dow Jones",
@@ -328,7 +333,8 @@ footer a{color:var(--accent)}
     "11-19",
     "11-20",
     "11-23",
-    "11-24"
+    "11-24",
+    "11-25"
    ],
    "v": [
     52867.98,
@@ -354,12 +360,13 @@ footer a{color:var(--accent)}
     49097.06,
     48147.33,
     49595.31,
-    50018.7
+    50018.7,
+    50182.95
    ],
-   "dia": 0.85,
-   "ytd": 4.1,
-   "fuente": "Capp Notes / Vista Partners",
-   "nota": "24-nov: cerró sobre 50.000 por primera vez (+0,85%); 23-nov: +3,01%"
+   "dia": 0.33,
+   "ytd": 4.4,
+   "fuente": "Capp Notes / Motley Fool",
+   "nota": "25-nov: +0,33% a 50.182,95 tras llegar a perder más de 1.100 puntos en el día; 24-nov: primer cierre sobre 50.000"
   },
   "ust10": {
    "n": "Bono Tesoro EE.UU. 10 años",
@@ -367,7 +374,6 @@ footer a{color:var(--accent)}
    "dec": 2,
    "grupo": "Renta fija EE.UU.",
    "fechas": [
-    "10-13",
     "10-14",
     "10-15",
     "10-16",
@@ -396,10 +402,10 @@ footer a{color:var(--accent)}
     "11-19",
     "11-20",
     "11-23",
-    "11-24"
+    "11-24",
+    "11-25"
    ],
    "v": [
-    5.22,
     5.19,
     5.1,
     5.09,
@@ -428,10 +434,11 @@ footer a{color:var(--accent)}
     5.04,
     4.92,
     4.92,
-    4.9
+    4.9,
+    4.85
    ],
    "tipo": "tasa",
-   "fuente": "Capp Notes / Vista Partners (cierre 24-nov: 4,90%, -1 pb; 2 años 4,63%; 30 años 5,29%)"
+   "fuente": "Capp Notes (cierre 25-nov: 4,85%, -6 pb; 2 años 4,61%; 30 años 5,24%). Motley Fool citó 4,91%"
   },
   "fed": {
    "n": "Tasa Fed (rango superior)",
@@ -447,7 +454,7 @@ footer a{color:var(--accent)}
     4.0
    ],
    "tipo": "tasa",
-   "nota": "Rango 3,75-4,00%: mantenido el 28-oct (votación 10-2). 24-nov: John Williams (Fed de Nueva York) dijo que la inflación está \"demasiado alta\" y apoyó un alza en diciembre; Waller abierto a 50 pb. CME FedWatch ≈95-96% para 25 pb (el resto, 50 pb); Kalshi y Polymarket 94% de alza. Reunión 8-9 de diciembre",
+   "nota": "Rango 3,75-4,00%: mantenido el 28-oct (votación 10-2). Tras la inflación PCE de octubre (3,8% anual; subyacente 3,3% vs 3,2% esperado), CME FedWatch da 97,8% a un alza de 25 pb el 9-dic; Polymarket 94% y Kalshi 93%. Williams (Fed de Nueva York) apoyó el alza el 24-nov. Reunión 8-9 de diciembre",
    "fuente": "Reserva Federal"
   },
   "hy": {
@@ -481,7 +488,8 @@ footer a{color:var(--accent)}
     "11-18",
     "11-19",
     "11-20",
-    "11-23"
+    "11-23",
+    "11-24"
    ],
    "v": [
     3.23,
@@ -509,10 +517,11 @@ footer a{color:var(--accent)}
     3.47,
     3.52,
     3.76,
-    3.63
+    3.63,
+    3.72
    ],
    "tipo": "riesgo",
-   "nota": "Promedio desde 1996: 5,16%. FRED: 3,76% el 20-nov (máximo de la serie reciente, cerca del máximo de 52 semanas de 3,77%) y 3,63% el 23-nov, último dato publicado; Capp Notes estimó otro cierre de 11 pb el 24-nov",
+   "nota": "Promedio desde 1996: 5,16%. FRED: 3,72% el 24-nov (último dato publicado), tras 3,63% el 23-nov y 3,76% el 20-nov, cerca del máximo de 52 semanas de 3,77%",
    "fuente": "FRED BAMLH0A0HYM2"
   },
   "vix": {
@@ -549,7 +558,8 @@ footer a{color:var(--accent)}
     "11-19",
     "11-20",
     "11-23",
-    "11-24"
+    "11-24",
+    "11-25"
    ],
    "v": [
     16.46,
@@ -580,11 +590,12 @@ footer a{color:var(--accent)}
     28.44,
     35.89,
     26.62,
-    26.36
+    26.36,
+    28.29
    ],
    "tipo": "riesgo",
-   "nota": "Cierre 24-nov: 26,36 (-0,98%), tras caer a 26,62 el 23-nov desde 35,89 el 20-nov. Sigue en zona de tensión (sobre 20)",
-   "fuente": "Zacks / Capp Notes"
+   "nota": "Cierre 25-nov: 28,29 (+7,32%); superó 30 en la mañana. 20-nov: 35,89. Sigue en zona de tensión (sobre 20)",
+   "fuente": "Capp Notes"
   },
   "oro": {
    "n": "Oro (futuro dic.)",
@@ -592,7 +603,6 @@ footer a{color:var(--accent)}
    "dec": 1,
    "grupo": "Materias primas",
    "fechas": [
-    "10-14",
     "10-15",
     "10-16",
     "10-19",
@@ -621,10 +631,10 @@ footer a{color:var(--accent)}
     "11-19",
     "11-20",
     "11-23",
-    "11-24"
+    "11-24",
+    "11-25"
    ],
    "v": [
-    4107.9,
     4170.1,
     4181.1,
     4160.1,
@@ -653,11 +663,12 @@ footer a{color:var(--accent)}
     3628.3,
     3515.0,
     3651.4,
-    3555.0
+    3555.0,
+    3534.7
    ],
-   "dia": -2.64,
-   "fuente": "Capp Notes / Investrade",
-   "nota": "24-nov: 3.555 (-2,64%), cerca del mínimo de 14 meses; plata -5,65%. 23-nov: ≈3.651 (rebote, derivado del cierre y la variación del 24-nov)"
+   "dia": -0.71,
+   "fuente": "Capp Notes",
+   "nota": "25-nov: 3.534,70 (-0,71%); bajó de 3.500 en el día por primera vez desde agosto de 2025 (Motley Fool citó 3.572,40, +0,29%, a otra hora)"
   },
   "wti": {
    "n": "Petróleo WTI",
@@ -689,7 +700,8 @@ footer a{color:var(--accent)}
     "11-19",
     "11-20",
     "11-23",
-    "11-24"
+    "11-24",
+    "11-25"
    ],
    "v": [
     89.43,
@@ -716,11 +728,12 @@ footer a{color:var(--accent)}
     83.21,
     83.98,
     80.17,
-    82.05
+    82.05,
+    83.68
    ],
-   "dia": 2.35,
-   "fuente": "Capp Notes / Investrade",
-   "nota": "24-nov: 82,05 (+2,35%); 23-nov: ≈80,17 (derivado), su menor nivel desde octubre"
+   "dia": 1.99,
+   "fuente": "Capp Notes",
+   "nota": "25-nov: 83,68 (+1,99%), tras 82,05 el 24-nov"
   },
   "brent": {
    "n": "Petróleo Brent",
@@ -751,7 +764,8 @@ footer a{color:var(--accent)}
     "11-19",
     "11-20",
     "11-23",
-    "11-24"
+    "11-24",
+    "11-25"
    ],
    "v": [
     112.91,
@@ -777,11 +791,12 @@ footer a{color:var(--accent)}
     91.98,
     92.57,
     89.37,
-    91.4
+    91.4,
+    94.61
    ],
-   "dia": 2.27,
-   "nota": "24-nov: 91,40 (+2,27%); 23-nov: ≈89,37 (derivado)",
-   "fuente": "Capp Notes / Investrade"
+   "dia": 3.51,
+   "nota": "25-nov: 94,61 (+3,51%) por el ataque de los hutíes a Ras Tanura (Arabia Saudita)",
+   "fuente": "Capp Notes"
   },
   "btc": {
    "n": "Bitcoin",
@@ -812,7 +827,8 @@ footer a{color:var(--accent)}
     "11-19",
     "11-20",
     "11-23",
-    "11-24"
+    "11-24",
+    "11-25"
    ],
    "v": [
     81300,
@@ -838,10 +854,11 @@ footer a{color:var(--accent)}
     61474,
     58994,
     61262,
-    59864
+    59864,
+    60119
    ],
-   "fuente": "Capp Notes / Vista Partners",
-   "nota": "24-nov: ≈59.864 (-2,20%); 23-nov: ≈61.262 (rebote)"
+   "fuente": "Capp Notes / Motley Fool",
+   "nota": "25-nov: ≈60.119 (+0,62%); 24-nov: ≈59.864"
   },
   "rp": {
    "n": "Riesgo país Ecuador (EMBI)",
@@ -887,8 +904,8 @@ footer a{color:var(--accent)}
     631.42
    ],
    "tipo": "riesgo",
-   "nota": "631 pb el 24-nov (BCE), máximo del año y +111 pb desde el 12-nov (520); 619 el 23-nov (Datulis, EMBI). Supera el máximo previo de 597 pb (26-oct). La causa puntual no se pudo verificar: coincide con la venta global del 19-20-nov y el petróleo débil. Acuerdo técnico con el FMI del 9-nov aún pendiente del directorio",
-   "fuente": "BCE (24-nov) / Datulis (23-nov)"
+   "nota": "631 pb el 24-nov (BCE y Datulis, +13 en el día y +96 en la semana), máximo del año y +111 pb desde el 12-nov (520); sin dato publicado del 25-nov al 26-nov. Supera el máximo previo de 597 pb (26-oct). La causa puntual no se pudo verificar: coincide con la venta global y la presión fiscal. Acuerdo técnico con el FMI del 9-nov aún pendiente del directorio",
+   "fuente": "BCE / Datulis (último dato 24-nov)"
   },
   "ec2030": {
    "n": "Bono Ecuador 2030",
@@ -909,7 +926,7 @@ footer a{color:var(--accent)}
     97.06,
     97.52
    ],
-   "fuente": "BCE (último dato 23-nov)"
+   "fuente": "BCE (último dato 23-nov; sin dato nuevo verificado)"
   },
   "ec2034": {
    "n": "Bono Ecuador 2034",
@@ -930,7 +947,7 @@ footer a{color:var(--accent)}
     90.15,
     89.6
    ],
-   "fuente": "BCE (último dato 23-nov)"
+   "fuente": "BCE (último dato 23-nov; sin dato nuevo verificado)"
   },
   "ec2035": {
    "n": "Bono Ecuador 2035",
@@ -951,7 +968,7 @@ footer a{color:var(--accent)}
     81.66,
     81.69
    ],
-   "fuente": "BCE (último dato 23-nov)"
+   "fuente": "BCE (último dato 23-nov; sin dato nuevo verificado)"
   },
   "ec2039": {
    "n": "Bono Ecuador 2039",
@@ -972,7 +989,7 @@ footer a{color:var(--accent)}
     88.2,
     87.68
    ],
-   "fuente": "BCE (último dato 23-nov)"
+   "fuente": "BCE (último dato 23-nov; sin dato nuevo verificado)"
   },
   "ec2040": {
    "n": "Bono Ecuador 2040",
@@ -993,7 +1010,7 @@ footer a{color:var(--accent)}
     71.11,
     70.95
    ],
-   "fuente": "BCE (último dato 23-nov)"
+   "fuente": "BCE (último dato 23-nov; sin dato nuevo verificado)"
   },
   "tpr": {
    "n": "Tasa pasiva referencial BCE",
@@ -1009,7 +1026,7 @@ footer a{color:var(--accent)}
     4.83
    ],
    "tipo": "tasa",
-   "nota": "Tasa pasiva referencial de noviembre: 4,83% (octubre 4,93%). Depósito a plazo 361+ días: 6,21% (tasas por plazo de octubre; las de noviembre no se pudieron verificar al 25-nov: la página del BCE no respondió)",
+   "nota": "Tasa pasiva referencial de noviembre: 4,83% (octubre 4,93%). Depósito a plazo 361+ días: 6,21% (tasas por plazo de octubre; las de noviembre no se pudieron verificar al 26-nov)",
    "fuente": "BCE vía publicación CFN, tasas noviembre 2026"
   }
  },
@@ -1057,7 +1074,7 @@ footer a{color:var(--accent)}
   "13s": 4.37,
   "26s": 4.45,
   "52s": 4.57,
-  "fuente": "Curva de rendimientos par del Tesoro del 23-nov vía Treasury Calculator; subastas: 13 semanas 4,18% y 26 semanas 4,34% (23-nov, tasa de descuento; inversión 4,283% y 4,498%), 52 semanas 4,365% (24-nov, inversión 4,578%)"
+  "fuente": "Curva de rendimientos par del Tesoro del 23-nov vía Treasury Calculator; subastas: 13 semanas 4,18% y 26 semanas 4,34% (23-nov, tasa de descuento; inversión 4,283% y 4,498%), 52 semanas 4,365% (24-nov, inversión 4,578%) (sin subasta nueva verificada al 26-nov)"
  },
  "empresas": [
   {
@@ -1072,7 +1089,7 @@ footer a{color:var(--accent)}
    "racha": "70 años subiendo dividendo",
    "pe": "≈23 adelantado",
    "dato": "Pago ≈62% de su utilidad; en su Día del Inversionista (19-nov) se fijó una meta de hasta USD 10 mil millones en ahorros de productividad y un recorte de hasta 30% de su personal de abastecimiento hacia 2030",
-   "riesgo": "Costos de materias primas y transporte. El consumo básico subió 1,66% el 24-nov y fue de los pocos sectores en alza el 20-nov (precio de la tabla: 18-nov; sin cierre verificado posterior)",
+   "riesgo": "Costos de materias primas y transporte. El consumo básico subió 1,66% el 24-nov y 0,46% el 25-nov y fue de los pocos sectores en alza el 20-nov (precio de la tabla: 18-nov; sin cierre verificado posterior)",
    "s": {
     "sol": 95,
     "div": 98,
@@ -1093,7 +1110,7 @@ footer a{color:var(--accent)}
    "racha": "64 años subiendo dividendo",
    "pe": "≈29 histórico",
    "dato": "Una de las pocas empresas con calificación AAA; Reino Unido aprobó su píldora oral para psoriasis",
-   "riesgo": "Ventas de Stelara cayeron 55,7% por genéricos; la salud fue el mejor sector el 24-nov (+2,95%). Fecha ex dividendo (1,34 USD) el 24-nov (precio de la tabla: 18-nov; sin cierre verificado posterior)",
+   "riesgo": "Ventas de Stelara cayeron 55,7% por genéricos; la salud fue el mejor sector el 24-nov (+2,95%) y cedió 0,56% el 25-nov. Fecha ex dividendo (1,34 USD) el 24-nov (precio de la tabla: 18-nov; sin cierre verificado posterior)",
    "s": {
     "sol": 95,
     "div": 95,
@@ -1114,7 +1131,7 @@ footer a{color:var(--accent)}
    "racha": "Más de 60 años subiendo dividendo",
    "pe": "≈26 histórico",
    "dato": "Tercer trimestre superó estimaciones y elevó su guía 2026; dividendo de 0,16 USD en 1999 a 0,53 USD hoy",
-   "riesgo": "Litigio tributario con el IRS. El consumo básico subió 1,66% el 24-nov. Fecha ex dividendo el 1-dic (precio de la tabla: 13-nov)",
+   "riesgo": "Litigio tributario con el IRS. El consumo básico subió 1,66% el 24-nov y 0,46% el 25-nov. Fecha ex dividendo el 1-dic (precio de la tabla: 13-nov)",
    "s": {
     "sol": 90,
     "div": 90,
@@ -1135,7 +1152,7 @@ footer a{color:var(--accent)}
    "racha": "23 años subiendo dividendo",
    "pe": "≈19,7 sobre utilidad 2026 guiada",
    "dato": "Cartera de pedidos récord de USD 292 mil millones; flujo de caja libre 2026 de USD 7,8-8,0 mil millones",
-   "riesgo": "Contratos a precio fijo en programas clasificados; las acciones de defensa siguen presionadas por el riesgo de menor gasto con un Congreso demócrata y bajó ≈2% el 18-nov según reportes; la industria cayó 3,09% el 20-nov y 0,53% el 24-nov (precio de la tabla: 13-nov)",
+   "riesgo": "Contratos a precio fijo en programas clasificados; las acciones de defensa siguen presionadas por el riesgo de menor gasto con un Congreso demócrata y bajó ≈2% el 18-nov según reportes; la industria cayó 3,09% el 20-nov y subió 0,83% el 25-nov (precio de la tabla: 13-nov)",
    "s": {
     "sol": 80,
     "div": 85,
@@ -1156,7 +1173,7 @@ footer a{color:var(--accent)}
    "racha": "Dividendo creciente cada año (0,76 USD en 2016 a 1,59 USD)",
    "pe": "≈21 histórico",
    "dato": "Tercer trimestre: ingresos +12,9% a USD 14.570 millones, utilidad de 4,49 USD por acción y pedidos récord de USD 220.300 millones; nuevos contratos de la Marina para Electric Boat (USD 311 millones); pago ≈39% de su utilidad",
-   "riesgo": "Menor caja en el segundo semestre (pensiones e impuestos) y presión sobre el sector defensa por el nuevo Congreso; la industria cayó 3,09% el 20-nov y 0,53% el 24-nov (precio de la tabla: 12-nov)",
+   "riesgo": "Menor caja en el segundo semestre (pensiones e impuestos) y presión sobre el sector defensa por el nuevo Congreso; la industria cayó 3,09% el 20-nov y subió 0,83% el 25-nov (precio de la tabla: 12-nov)",
    "s": {
     "sol": 82,
     "div": 85,
@@ -1177,7 +1194,7 @@ footer a{color:var(--accent)}
    "racha": "Sube dividendo cada año desde 2017",
    "pe": "≈17 histórico",
    "dato": "Pago ≈32% de su utilidad; pedidos récord de USD 109,6 mil millones; el 18-nov mantuvo su dividendo trimestral de 2,47 USD",
-   "riesgo": "Sobrecostos en el bombardero B-21; cotiza ≈28% bajo su máximo del 2-mar por el riesgo de menor gasto en defensa con un Congreso demócrata; la industria cayó 3,09% el 20-nov y 0,53% el 24-nov (precio de la tabla: 13-nov)",
+   "riesgo": "Sobrecostos en el bombardero B-21; cotiza ≈28% bajo su máximo del 2-mar por el riesgo de menor gasto en defensa con un Congreso demócrata; la industria cayó 3,09% el 20-nov y subió 0,83% el 25-nov (precio de la tabla: 13-nov)",
    "s": {
     "sol": 80,
     "div": 75,
@@ -1198,7 +1215,7 @@ footer a{color:var(--accent)}
    "racha": "Sube dividendo desde 2020",
    "pe": "≈34 sobre utilidad contable",
    "dato": "Pedidos de USD 340 mil millones (defensa y aviación comercial); S&P mejoró su calificación a A- (desde BBB+) el 13-nov",
-   "riesgo": "Falla de metal en motores GTF de Pratt & Whitney; la industria cayó 3,09% el 20-nov y 0,53% el 24-nov (precio de la tabla: 18-nov, cierre no oficial)",
+   "riesgo": "Falla de metal en motores GTF de Pratt & Whitney; la industria cayó 3,09% el 20-nov y subió 0,83% el 25-nov (precio de la tabla: 18-nov, cierre no oficial)",
    "s": {
     "sol": 70,
     "div": 60,
@@ -1219,7 +1236,7 @@ footer a{color:var(--accent)}
    "racha": "Más de 40 años subiendo dividendo",
    "pe": "—",
    "dato": "Utilidad ajustada del tercer trimestre de 4,23 USD por acción (sobre lo esperado), subió el dividendo trimestral a 1,07 USD (desde 1,03), amplió la recompra y compró 50% de Mozambique LNG",
-   "riesgo": "Muy ligada al precio del petróleo: WTI rebotó a 82,05 (+2,35%) el 24-nov tras tocar ≈80 el 23-nov; la energía subió 0,97% el 24-nov (precio de la tabla: 17-nov)",
+   "riesgo": "Muy ligada al precio del petróleo: el Brent saltó 3,51% a 94,61 y el WTI 1,99% a 83,68 el 25-nov por el ataque hutí a Ras Tanura; la energía subió 0,74% (precio de la tabla: 17-nov; sin cierre verificado posterior)",
    "s": {
     "sol": 85,
     "div": 85,
@@ -1240,7 +1257,7 @@ footer a{color:var(--accent)}
    "racha": "Dividendo en efectivo creciente (USD 62 a 70 millones)",
    "pe": "—",
    "dato": "Utilidad 2025 de USD 163,9 millones; recompra de acciones de hasta USD 20 millones; se compra en la Bolsa de Quito o Guayaquil",
-   "riesgo": "Riesgo país de 631 pb (24-nov, BCE), máximo del año, y poca liquidez: vender rápido puede costar (precio de la tabla: boletín Mercapital al 14-ago)",
+   "riesgo": "Riesgo país de 631 pb (24-nov, BCE y Datulis), máximo del año, y poca liquidez: vender rápido puede costar (precio de la tabla: boletín Mercapital al 14-ago)",
    "s": {
     "sol": 80,
     "div": 80,
@@ -1282,7 +1299,7 @@ footer a{color:var(--accent)}
    "racha": "No paga dividendo",
    "pe": "—",
    "dato": "Subió 5,87% el 18-nov con el rebote de la ciberseguridad, pero acumula -22,9% desde el 20-oct; cayó 20,1% el 29-oct por un margen bruto bajo lo esperado y recortó su previsión de ingresos por servicios 2026 a USD 5.160 millones",
-   "riesgo": "Margen bruto presionado por el costo de componentes y alta volatilidad; la tecnología cayó 7,27% el 20-nov y 3,26% el 24-nov, y el VIX sigue en 26,36 (precio de la tabla: 18-nov; cierre posterior no verificado)",
+   "riesgo": "Margen bruto presionado por el costo de componentes y alta volatilidad; la tecnología cayó 7,27% el 20-nov y 3,26% el 24-nov y 0,83% el 25-nov, y el VIX subió a 28,29 (precio de la tabla: 18-nov; cierre posterior no verificado)",
    "s": {
     "sol": 65,
     "div": 0,
@@ -1584,13 +1601,13 @@ $('#charts').innerHTML=['ust10','oro','rp','vix','hy'].map(lineChart).join('');
 const INS = {
   dep:  {n:'Depósito a plazo Ecuador (181 a 361+ días)', r:'Conservador', y:5.6, beta:0, why:'BCE oct-26: 4,96% a 181-360 días y 6,21% a 361+; la tasa pasiva referencial bajó a 4,83% en noviembre (4,93% en octubre). Elegir banco con buena calificación.', ytxt:'4,96% – 6,21%'},
   tb:   {n:'Letras del Tesoro EE.UU. (T-bills, 3 a 12 meses)', r:'Conservador', y:D.tbills['13s'], beta:0, why:'Liquidez y riesgo soberano de EE.UU. La letra a 52 semanas rinde '+fmt(D.tbills['52s'])+'%, más que el dividendo de cualquier empresa sólida.', ytxt:fmt(D.tbills['13s'])+'% – '+fmt(D.tbills['52s'])+'%'},
-  ust:  {n:'Bono del Tesoro EE.UU. 10 años', r:'Conservador', y:last('ust10'), beta:-0.15, why:'4,90% al cierre del 24-nov (4,92% el 23-nov): se mantuvo cerca de su menor nivel en un mes tras servir de refugio en la venta del 20-nov. John Williams (Fed de Nueva York) apoyó un alza en diciembre y CME da ≈95% a 25 pb el 9-dic: si la Fed sube más de lo previsto el rendimiento puede volver sobre 5,30% (condición de salida). Hoy miércoles sale la inflación PCE de octubre. Rendimiento atractivo: entrar escalonado.', ytxt:fmt(last('ust10'))+'%'},
+  ust:  {n:'Bono del Tesoro EE.UU. 10 años', r:'Conservador', y:last('ust10'), beta:-0.15, why:'4,85% al cierre del 25-nov (-6 pb), su menor nivel en más de un mes: volvió a servir de refugio pese a una inflación PCE más alta de lo esperado (subyacente 3,3%). CME da 97,8% a un alza de 25 pb el 9-dic: si la Fed sube más de lo previsto el rendimiento puede volver sobre 5,30% (condición de salida). Rendimiento atractivo: entrar escalonado.', ytxt:fmt(last('ust10'))+'%'},
   def:  {n:'Acciones defensivas / S&P 500 igual ponderado', r:'Moderado', y:null, beta:0.7, why:'Consumo básico, salud y defensa resisten mejor la venta tecnológica; menos exposición a megacaps de IA.', ytxt:'variable'},
-  spx:  {n:'Índice S&P 500 (ETF amplio)', r:'Agresivo', y:null, beta:1.0, why:'Rebotó 4,73% el 23-nov (Nvidia +31,48%) y cedió 0,50% el 24-nov a 7.201,09, ≈7% bajo su máximo del 6-oct: la corrección se moderó pero la tecnología sigue débil (-3,26% el 24-nov). La valuación sigue alta (CAPE 38,6 en la última estimación) y el VIX en 26,36 aún indica tensión: no comprar de golpe; si el perfil lo permite, entrar en partes pequeñas a lo largo de varias semanas.', ytxt:'variable'},
-  oro:  {n:'Oro', r:'Moderado', y:null, beta:0.1, why:'Cayó 2,64% a 3.555 el 24-nov tras un breve rebote el 23-nov, cerca de su mínimo de 14 meses: con la Fed inclinada a subir tasas no está funcionando como refugio. Sigue bajo la condición de salida de 3.950: no acumular hasta que recupere ese nivel.', ytxt:fmt(last('oro'),0)+' USD/oz'},
+  spx:  {n:'Índice S&P 500 (ETF amplio)', r:'Agresivo', y:null, beta:1.0, why:'Cedió 0,25% a 7.182,78 el 25-nov tras caer hasta 3,2% en el día, ≈7% bajo su máximo del 6-oct; la tecnología sigue débil (Nvidia -27% en noviembre) aunque 370 de sus 500 empresas subieron. La valuación sigue alta (CAPE 38,6 en la última estimación) y el VIX en 28,29 indica tensión: no comprar de golpe; si el perfil lo permite, entrar en partes pequeñas a lo largo de varias semanas.', ytxt:'variable'},
+  oro:  {n:'Oro', r:'Moderado', y:null, beta:0.1, why:'Cayó 0,71% a 3.534,70 el 25-nov y bajó de 3.500 en el día por primera vez desde agosto de 2025: con la Fed a punto de subir tasas no está funcionando como refugio. Sigue bajo la condición de salida de 3.950: no acumular hasta que recupere ese nivel.', ytxt:fmt(last('oro'),0)+' USD/oz'},
   ec30: {n:'Bono soberano Ecuador 2030', r:'Moderado', y:null, beta:0.5, why:'Cotiza a 97,52 (23-nov, BCE), cerca de la par y estable; vencimiento corto. Pero el riesgo país saltó a 631 pb el 24-nov (máximo del año, +111 pb desde el 12-nov): mantener la posición pequeña y no ampliar hasta que el riesgo país vuelva bajo 550 pb.', ytxt:'precio 97,52'},
   ec35: {n:'Bono soberano Ecuador 2035', r:'Agresivo', y:null, beta:0.6, why:'Cotiza a 81,69 (23-nov, BCE): descuento amplio y precio estable. Sin embargo el riesgo país subió a 631 pb el 24-nov, máximo del año, y deshizo la mejora del acuerdo con el FMI (pendiente del directorio). La condición de salida es 700 pb: quedan menos de 70 pb de margen. No ampliar; esperar a que el riesgo país vuelva bajo 550 pb.', ytxt:'precio 81,69'},
-  ene:  {n:'Sector energía', r:'Agresivo', y:null, beta:0.8, why:'El WTI rebotó 2,35% a 82,05 y el Brent 2,27% a 91,40 el 24-nov tras tocar ≈80 y ≈89 el 23-nov; la energía subió 0,97%. Sigue la tendencia bajista de tres semanas: mantener, no aumentar todavía.', ytxt:'variable'}
+  ene:  {n:'Sector energía', r:'Agresivo', y:null, beta:0.8, why:'El Brent saltó 3,51% a 94,61 y el WTI 1,99% a 83,68 el 25-nov por el ataque hutí a Ras Tanura; la energía subió 0,74%. Dos días de rebote tras tres semanas de baja y con riesgo geopolítico: mantener, no aumentar todavía.', ytxt:'variable'}
 };
 /* Empresas -> parte de acciones sólidas de cada perfil */
 (()=>{const top=(D.empresas||[]).filter(e=>e.pais!=='Ecuador').map(e=>({e,x:isrQ(e)})).filter(o=>o.x>=70).sort((a,b)=>b.x-a.x).slice(0,3);
@@ -1666,12 +1683,12 @@ renderCalc();
 const VARS=[['gap','Diferencia valor estimado vs precio',30],['det','Deterioro o riesgo no reconocido',25],['evi','Evidencia verificable',20],['cat','Catalizadores',15],['liq','Liquidez y ejecución',10]];
 const W={}; VARS.forEach(v=>W[v[0]]=v[2]);
 const OPP=[
-  {n:'Megacaps de IA / Nasdaq',dir:'evitar',pf:['conservador','moderado','agresivo'],m:'A · Burbuja',h:'Precio descuenta retornos de la inversión en IA que el flujo de caja aún no muestra, y la volatilidad lo confirma: Nvidia rebotó 31,48% el 23-nov al volver Jensen Huang como CEO y cayó 5,86% el 24-nov, ≈35% bajo su máximo; AMD -8,86%, Micron -11,01% y Anthropic -6,54% a 81,90, ya bajo su precio de salida de 83. El Nasdaq quedó en 23.733 (-1,48% el 24-nov), ≈14% bajo su máximo, y la tecnología fue el peor sector (-3,26%).',s:{gap:86,det:92,evi:93,cat:88,liq:95},x:'Invalidar si el Nasdaq recupera su máximo de 27.600 o si el flujo libre de las megacaps vuelve a crecer dos trimestres seguidos.'},
-  {n:'Bono del Tesoro EE.UU. 10 años',dir:'comprar',pf:['conservador','moderado','agresivo'],m:'Oportunidad defensiva',h:'Rinde 4,90% al cierre del 24-nov (4,92% el 23-nov): se sostuvo cerca de su menor nivel en un mes pese al rebote de la bolsa. Williams apoyó un alza en diciembre (CME ≈95% para 25 pb), lo que limita la baja de rendimientos. Sigue siendo un rendimiento alto con 40 pb de margen hasta la condición de salida: comprar escalonado.',s:{gap:70,det:55,evi:80,cat:72,liq:100},x:'Salir o reducir si el rendimiento cierra sobre 5,30% (la Fed sube más de lo previsto).'},
-  {n:'Crédito high yield (bonos basura)',dir:'evitar',pf:['conservador','moderado','agresivo'],m:'A · Riesgo ignorado',h:'El spread se abrió de 3,43% (17-nov) a 3,76% el 20-nov, casi en su máximo de 52 semanas, y retrocedió a 3,63% el 23-nov con el rebote (FRED): la venta ya empezó a cobrar el riesgo, pero sigue muy lejos del promedio histórico de 5,16%. Se pagan apenas 3,6 puntos sobre el Tesoro por el riesgo de impago con una Fed que sube tasas.',s:{gap:80,det:80,evi:78,cat:80,liq:70},x:'Señal pierde fuerza si la Fed recorta tasas o si el spread ya supera 4,5%.'},
-  {n:'Bono soberano Ecuador 2035',dir:'comprar',pf:['agresivo'],m:'Oportunidad castigada',h:'Precio 81,69 (23-nov, BCE), estable frente a 81,66 del 26-oct. Pero el riesgo país saltó a 631 pb el 24-nov (BCE), máximo del año y 111 pb más que el 12-nov, y borró la mejora del acuerdo técnico con el FMI (USD 380 millones más un programa de USD 710 millones, aún pendientes del directorio). La causa puntual no está verificada; coincide con la venta global y el petróleo débil (WTI 82,05). Queda poco margen hasta la condición de salida de 700 pb: el catalizador se debilitó y la señal baja a vigilancia.',s:{gap:76,det:50,evi:50,cat:40,liq:45},x:'Cortar pérdida si el riesgo país supera 700 pb o se retrasa una revisión del FMI.'},
-  {n:'Oro tras la corrección',dir:'comprar',pf:['moderado','agresivo'],m:'Oportunidad táctica',h:'Cayó 2,64% a 3.555 el 24-nov tras un breve rebote el 23-nov, cerca de su mínimo de 14 meses; la plata perdió 5,65%. Con la Fed inclinada a subir tasas el oro no actúa como refugio. Muy por debajo de la condición de salida de 3.950: la señal de compra sigue suspendida.',s:{gap:45,det:25,evi:50,cat:22,liq:90},x:'Condición de salida activada (cierre bajo 3.950 USD/oz): reducir; reconsiderar solo si recupera 4.000 USD/oz.'},
-  {n:'Bitcoin',dir:'evitar',pf:['conservador','moderado','agresivo'],m:'A · Activo especulativo',h:'Rebotó a ≈61.262 el 23-nov y cayó 2,20% a ≈59.864 el 24-nov, de nuevo bajo 60.000; sin flujo de caja que ancle el valor y presionado por tasas más altas.',s:{gap:42,det:56,evi:40,cat:48,liq:85},x:'No aplica en perfiles conservador y moderado.'}
+  {n:'Megacaps de IA / Nasdaq',dir:'evitar',pf:['conservador','moderado','agresivo'],m:'A · Burbuja',h:'Precio descuenta retornos de la inversión en IA que el flujo de caja aún no muestra, y la volatilidad lo confirma: Nvidia cayó 3,91% a 149,30 el 25-nov y acumula -27% en noviembre, y S&P puso su calificación AA en revisión negativa; Oracle -5,13%, Micron -4,53% y Anthropic en 82,79, aún bajo su precio de salida de 83. El Nasdaq cerró en 23.585,80 (-0,62%, tras caer 4,6% en el día), ≈14,5% bajo su máximo, y la tecnología fue otra vez el peor sector (-0,83%).',s:{gap:86,det:92,evi:93,cat:88,liq:95},x:'Invalidar si el Nasdaq recupera su máximo de 27.600 o si el flujo libre de las megacaps vuelve a crecer dos trimestres seguidos.'},
+  {n:'Bono del Tesoro EE.UU. 10 años',dir:'comprar',pf:['conservador','moderado','agresivo'],m:'Oportunidad defensiva',h:'Rinde 4,85% al cierre del 25-nov (-6 pb), su menor nivel en más de un mes, porque los inversionistas compraron bonos como protección en la caída intradía. La inflación PCE subyacente de 3,3% y la probabilidad de 97,8% de un alza el 9-dic limitan la baja de rendimientos. Sigue siendo un rendimiento alto con 45 pb de margen hasta la condición de salida: comprar escalonado.',s:{gap:70,det:55,evi:80,cat:72,liq:100},x:'Salir o reducir si el rendimiento cierra sobre 5,30% (la Fed sube más de lo previsto).'},
+  {n:'Crédito high yield (bonos basura)',dir:'evitar',pf:['conservador','moderado','agresivo'],m:'A · Riesgo ignorado',h:'El spread volvió a abrirse a 3,72% el 24-nov (FRED), tras 3,63% el 23-nov y 3,76% el 20-nov, a un paso de su máximo de 52 semanas (3,77%): el crédito ya empezó a cobrar el riesgo, pero sigue muy lejos del promedio histórico de 5,16%. Se pagan apenas 3,7 puntos sobre el Tesoro por el riesgo de impago con una Fed que sube tasas.',s:{gap:80,det:80,evi:78,cat:80,liq:70},x:'Señal pierde fuerza si la Fed recorta tasas o si el spread ya supera 4,5%.'},
+  {n:'Bono soberano Ecuador 2035',dir:'comprar',pf:['agresivo'],m:'Oportunidad castigada',h:'Precio 81,69 (23-nov, BCE; sin dato nuevo), estable frente a 81,66 del 26-oct. Pero el riesgo país está en 631 pb (24-nov, BCE y Datulis), máximo del año, +96 pb en una semana y +111 pb desde el 12-nov, y borró la mejora del acuerdo técnico con el FMI (USD 380 millones más un programa de USD 710 millones, aún pendientes del directorio). La causa puntual no está verificada. Queda poco margen hasta la condición de salida de 700 pb: el catalizador se debilitó y la señal queda en vigilancia.',s:{gap:76,det:50,evi:50,cat:40,liq:45},x:'Cortar pérdida si el riesgo país supera 700 pb o se retrasa una revisión del FMI.'},
+  {n:'Oro tras la corrección',dir:'comprar',pf:['moderado','agresivo'],m:'Oportunidad táctica',h:'Cayó 0,71% a 3.534,70 el 25-nov y perforó 3.500 en el día por primera vez desde agosto de 2025. Con la Fed a punto de subir tasas el oro no actúa como refugio. Muy por debajo de la condición de salida de 3.950: la señal de compra sigue suspendida.',s:{gap:45,det:25,evi:50,cat:22,liq:90},x:'Condición de salida activada (cierre bajo 3.950 USD/oz): reducir; reconsiderar solo si recupera 4.000 USD/oz.'},
+  {n:'Bitcoin',dir:'evitar',pf:['conservador','moderado','agresivo'],m:'A · Activo especulativo',h:'Subió 0,62% a ≈60.119 el 25-nov, apenas sobre 60.000 y -26% desde el 22-oct; sin flujo de caja que ancle el valor y presionado por tasas más altas.',s:{gap:42,det:56,evi:40,cat:48,liq:85},x:'No aplica en perfiles conservador y moderado.'}
 ];
 /* Empresas -> SDIRM: sólidas (ISR>=70) como compra, especulativas (ISR<55) como evitar */
 (()=>{const E=(D.empresas||[]).map(e=>({e,x:isrQ(e)}));
@@ -1735,12 +1752,12 @@ renderPerf();
 
 const V=D.valuacion;
 const AL=[
-  ['cr',fmt(V.margin_tn)+' bn','Deuda en margen cerca del récord','Los inversionistas de EE.UU. deben USD 1,45 billones prestados para comprar acciones en octubre (FINRA), primera baja tras 1,48 en septiembre y el récord de 1,50 en junio. La venta del 20-nov y el rebote del 23-nov muestran la fragilidad: con tanta deuda, una nueva caída puede forzar llamadas de margen y ventas en cadena.'],
+  ['cr',fmt(V.margin_tn)+' bn','Deuda en margen cerca del récord','Los inversionistas de EE.UU. deben USD 1,45 billones prestados para comprar acciones en octubre (FINRA), primera baja tras 1,48 en septiembre y el récord de 1,50 en junio. Las caídas intradía de 3,2% del S&P 500 y 4,6% del Nasdaq el 25-nov muestran la fragilidad: con tanta deuda, una nueva caída puede forzar llamadas de margen y ventas en cadena.'],
   ['cr',fmt(V.cape,1)+'x','Valuación en percentil '+fmt(V.cape_pct,1),'CAPE de 38,6 (última estimación; 40,6 el 1-oct): solo fue más alto en 1999-2000 y a fines de 2025. Con el S&P 500 de vuelta sobre 7.200 la valuación sigue muy alta. La prima de las acciones sobre los bonos es apenas '+fmt(V.ecy)+' puntos, cerca de su mínimo.'],
-  [last('vix')>=20?'cr':last('vix')>=17?'wa':'ok',fmt(last('vix')),'VIX','26,36 el 24-nov, desde 35,89 el 20-nov: bajó del pánico pero sigue en zona de tensión. Semana corta (el jueves 26 cierra por Acción de Gracias y el viernes 27 opera hasta las 13:00): con poco volumen los movimientos pueden ser bruscos, y hoy sale la inflación PCE.'],
-  [last('hy')>=3.77?'cr':'wa',fmt(last('hy'))+'%','Spread high yield','3,63% el 23-nov (FRED) tras 3,76% el 20-nov, a un paso del máximo de 52 semanas (3,77%). El crédito ya reaccionó a la venta; si cruza 3,77% los fondos apalancados podrían vender a la vez.'],
-  ['cr',fmt(last('rp'),0)+' pb','Riesgo país Ecuador','631 pb el 24-nov (BCE), máximo del año y +111 pb desde el 12-nov (520): borró la mejora del acuerdo técnico con el FMI (pendiente del directorio). La causa puntual no está verificada. Encarece el financiamiento externo del Estado y de empresas locales; a 700 pb se activa la salida del bono 2035.'],
-  ['cr','≈95%','Alza de la Fed en diciembre','El 24-nov John Williams (Fed de Nueva York) dijo que la inflación está "demasiado alta" y apoyó un alza en diciembre; Waller está abierto a 50 pb. CME FedWatch da ≈95-96% a un alza de 25 pb el 9 de diciembre (el resto a 50 pb) y Kalshi y Polymarket 94%. Hoy salen la inflación PCE de octubre y el Libro Beige.']
+  [last('vix')>=20?'cr':last('vix')>=17?'wa':'ok',fmt(last('vix')),'VIX','28,29 el 25-nov (+7,32%) y superó 30 en la mañana, tras 26,36 el 24-nov: sigue en zona de tensión. Hoy jueves 26 el mercado cierra por Acción de Gracias y el viernes 27 opera hasta las 13:00: con poco volumen los movimientos pueden ser bruscos.'],
+  [last('hy')>=3.77?'cr':'wa',fmt(last('hy'))+'%','Spread high yield','3,72% el 24-nov (FRED), +9 pb en el día y a 5 pb del máximo de 52 semanas (3,77%). Si cruza 3,77% los fondos apalancados podrían vender a la vez.'],
+  ['cr',fmt(last('rp'),0)+' pb','Riesgo país Ecuador','631 pb el 24-nov (BCE y Datulis; sin dato publicado del 25-nov), máximo del año, +96 pb en una semana y +111 pb desde el 12-nov (520): borró la mejora del acuerdo técnico con el FMI (pendiente del directorio). La causa puntual no está verificada. Encarece el financiamiento externo del Estado y de empresas locales; a 700 pb se activa la salida del bono 2035.'],
+  ['cr','97,8%','Alza de la Fed en diciembre','La inflación PCE de octubre subió a 3,8% anual y la subyacente a 3,3% (3,2% esperado); el PIB del tercer trimestre se revisó a 4,3% y el Libro Beige mostró crecimiento en 8 de 12 distritos con precios subiendo moderadamente. CME FedWatch da 97,8% a un alza de 25 pb el 9 de diciembre (Polymarket 94%, Kalshi 93%).']
 ];
 $('#alerts').innerHTML=AL.map(a=>`<div class="alert"><span class="num">${a[1]}</span><div><strong>${a[2]}</strong><p class="note" style="margin-top:2px">${a[3]}</p></div><span class="pill ${a[0]}">${a[0]==='cr'?'Crítico':a[0]==='wa'?'Atención':'Normal'}</span></div>`).join('');
 
@@ -1837,13 +1854,14 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
 show((location.hash||'').slice(1));
 </script>
 
-<div id="appbar" hidden><span id="appmsg"></span><button id="appupd" hidden>Actualizar</button></div>
+
+</body></html><div id="appbar" hidden><span id="appmsg"></span><button id="appupd" hidden>Actualizar</button></div>
 <script>
 (function(){var bar=document.getElementById('appbar'),msg=document.getElementById('appmsg'),up=document.getElementById('appupd');
 function show(t,b){msg.textContent=t;bar.hidden=false;up.hidden=!b;}
 if(!('serviceWorker' in navigator)){return;}
 navigator.serviceWorker.register('sw.js').then(function(reg){
-  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261125-0800');setTimeout(function(){bar.hidden=true},5000);});
+  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261126-0747');setTimeout(function(){bar.hidden=true},5000);});
   reg.addEventListener('updatefound',function(){var w=reg.installing;w&&w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller){show('Nueva versión disponible',true);up.onclick=function(){w.postMessage('skip');};}});});
   reg.update();
 }).catch(function(){});
