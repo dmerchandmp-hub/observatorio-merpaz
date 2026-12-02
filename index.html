@@ -182,6 +182,9 @@ footer a{color:var(--accent)}
 .wsum{font-family:var(--mono);font-size:12.5px}
 .risk{font:700 13px var(--display);letter-spacing:.1em;text-transform:uppercase}
 .pf svg{width:100%;height:auto;display:block}
+#etfModo{flex-wrap:wrap}
+.pf select{max-width:100%}
+.pf label{min-width:0}
 
 </style>
 
@@ -1383,124 +1386,327 @@ footer a{color:var(--accent)}
  ],
  "etf": {
   "fecha": "2026-12-02",
-  "nota": "Pesos de NVIDIA: SMH 17,1% (VanEck), QQQ 6,3% (StockAnalysis, 27-nov); VOO y XLK aproximados. Costos anuales del emisor. Retornos esperados: supuestos MERPAZ a 10 años con la valuación actual (CAPE 38,6). Histórico 10 años: VOO 14,07%, QQQ 18,71% (StockAnalysis) y SMH 30,33% (VanEck, NAV); los demás sin dato verificado.",
+  "nota": "Histórico anual con dividendos al 1-dic-2026: S&P 500 (para VOO) 14,70% a 10 años y 10,67% a 20 años; Nasdaq-100 (QQQ/QQQM) 20,1% y 15,3% (ChartRow). SMH 30,33% a 10 años (VanEck, NAV). Peso de NVIDIA: SMH 17,1% (VanEck), QQQ 6,3% (StockAnalysis, 27-nov); VOO y XLK aproximados. Bitcoin: volatilidad de 90 días ≈38% y promedio ≈58% desde 2020 (CoinDesk vía FXStreet). Rendimiento esperado, volatilidad de las acciones y caídas de 2022: supuestos y aproximaciones de MERPAZ.",
   "lista": [
    {
     "t": "VOO",
     "n": "Vanguard S&P 500",
+    "cat": "ETF",
     "tipo": "Acciones EE.UU. (500 empresas)",
     "ter": 0.03,
     "nvda": 7,
     "mu": 7,
-    "hist": 14.07,
+    "h10": 14.7,
+    "h20": 10.67,
     "bM": 1.0,
     "bT": 0.3,
-    "e": 2,
+    "bC": 0,
+    "sig": 16,
     "crisis": -25
    },
    {
     "t": "QQQ",
     "n": "Invesco QQQ (Nasdaq-100)",
+    "cat": "ETF",
     "tipo": "Tecnología grande",
     "ter": 0.18,
     "nvda": 6.3,
     "mu": 8,
-    "hist": 18.71,
+    "h10": 20.1,
+    "h20": 15.3,
     "bM": 1.05,
     "bT": 0.8,
-    "e": 5.4,
+    "bC": 0,
+    "sig": 22,
     "crisis": -35
    },
    {
     "t": "QQQM",
     "n": "Invesco QQQM (Nasdaq-100, versión barata)",
+    "cat": "ETF",
     "tipo": "Tecnología grande",
     "ter": 0.15,
     "nvda": 6.3,
     "mu": 8,
-    "hist": 18.71,
+    "h10": 20.1,
+    "h20": 15.3,
     "bM": 1.05,
     "bT": 0.8,
-    "e": 5.4,
+    "bC": 0,
+    "sig": 22,
     "crisis": -35
    },
    {
     "t": "XLK",
     "n": "Technology Select Sector SPDR",
+    "cat": "ETF",
     "tipo": "Sector tecnología",
     "ter": 0.08,
     "nvda": 14,
     "mu": 8.5,
-    "hist": null,
+    "h10": null,
+    "h20": null,
     "bM": 1.05,
     "bT": 0.9,
-    "e": 8,
+    "bC": 0,
+    "sig": 24,
     "crisis": -33
    },
    {
     "t": "SMH",
     "n": "VanEck Semiconductor",
+    "cat": "ETF",
     "tipo": "Semiconductores (incluye NVIDIA)",
     "ter": 0.35,
     "nvda": 17.1,
     "mu": 10,
-    "hist": 30.33,
+    "h10": 30.33,
+    "h20": null,
     "bM": 1.2,
     "bT": 1.3,
-    "e": 14.7,
+    "bC": 0,
+    "sig": 33,
     "crisis": -45
    },
    {
     "t": "SCHD",
     "n": "Schwab U.S. Dividend Equity",
+    "cat": "ETF",
     "tipo": "Acciones de dividendo",
     "ter": 0.06,
     "nvda": 0,
     "mu": 7,
-    "hist": null,
+    "h10": null,
+    "h20": null,
     "bM": 0.8,
     "bT": -0.2,
-    "e": 8.2,
+    "bC": 0,
+    "sig": 15,
     "crisis": -16
    },
    {
     "t": "BND",
     "n": "Vanguard Total Bond Market",
+    "cat": "ETF",
     "tipo": "Bonos EE.UU.",
     "ter": 0.03,
     "nvda": 0,
     "mu": 4.5,
-    "hist": null,
+    "h10": null,
+    "h20": null,
     "bM": 0.1,
     "bT": 0,
-    "e": 6,
+    "bC": 0,
+    "sig": 6,
     "crisis": -17
    },
    {
     "t": "SGOV",
     "n": "iShares 0-3 Month Treasury",
+    "cat": "ETF",
     "tipo": "Letras del Tesoro (casi efectivo)",
     "ter": 0.09,
     "nvda": 0,
     "mu": 4.37,
-    "hist": null,
+    "h10": null,
+    "h20": null,
     "bM": 0,
     "bT": 0,
-    "e": 0.5,
+    "bC": 0,
+    "sig": 0.5,
     "crisis": 0
    },
    {
     "t": "GLDM",
     "n": "SPDR Gold MiniShares",
+    "cat": "ETF",
     "tipo": "Oro",
     "ter": 0.1,
     "nvda": 0,
     "mu": 4,
-    "hist": null,
+    "h10": null,
+    "h20": null,
     "bM": 0.1,
     "bT": 0,
-    "e": 16,
+    "bC": 0,
+    "sig": 16,
     "crisis": -20
+   },
+   {
+    "t": "NVDA",
+    "n": "NVIDIA",
+    "cat": "Acción",
+    "tipo": "Chips para IA",
+    "ter": 0,
+    "nvda": 100,
+    "mu": 12,
+    "h10": null,
+    "h20": null,
+    "bM": 1.3,
+    "bT": 1.6,
+    "bC": 0,
+    "sig": 48,
+    "crisis": -66
+   },
+   {
+    "t": "AVGO",
+    "n": "Broadcom",
+    "cat": "Acción",
+    "tipo": "Chips y software",
+    "ter": 0,
+    "nvda": 0,
+    "mu": 11,
+    "h10": null,
+    "h20": null,
+    "bM": 1.2,
+    "bT": 1.3,
+    "bC": 0,
+    "sig": 40,
+    "crisis": -35
+   },
+   {
+    "t": "AMD",
+    "n": "AMD",
+    "cat": "Acción",
+    "tipo": "Chips",
+    "ter": 0,
+    "nvda": 0,
+    "mu": 11,
+    "h10": null,
+    "h20": null,
+    "bM": 1.4,
+    "bT": 1.5,
+    "bC": 0,
+    "sig": 52,
+    "crisis": -65
+   },
+   {
+    "t": "MSFT",
+    "n": "Microsoft",
+    "cat": "Acción",
+    "tipo": "Software y nube",
+    "ter": 0,
+    "nvda": 0,
+    "mu": 9,
+    "h10": null,
+    "h20": null,
+    "bM": 1.0,
+    "bT": 0.8,
+    "bC": 0,
+    "sig": 26,
+    "crisis": -37
+   },
+   {
+    "t": "AAPL",
+    "n": "Apple",
+    "cat": "Acción",
+    "tipo": "Tecnología de consumo",
+    "ter": 0,
+    "nvda": 0,
+    "mu": 8,
+    "h10": null,
+    "h20": null,
+    "bM": 1.0,
+    "bT": 0.7,
+    "bC": 0,
+    "sig": 27,
+    "crisis": -31
+   },
+   {
+    "t": "AMZN",
+    "n": "Amazon",
+    "cat": "Acción",
+    "tipo": "Comercio y nube",
+    "ter": 0,
+    "nvda": 0,
+    "mu": 10,
+    "h10": null,
+    "h20": null,
+    "bM": 1.1,
+    "bT": 0.9,
+    "bC": 0,
+    "sig": 33,
+    "crisis": -56
+   },
+   {
+    "t": "GOOGL",
+    "n": "Alphabet (Google)",
+    "cat": "Acción",
+    "tipo": "Publicidad, nube e IA",
+    "ter": 0,
+    "nvda": 0,
+    "mu": 9,
+    "h10": null,
+    "h20": null,
+    "bM": 1.0,
+    "bT": 0.8,
+    "bC": 0,
+    "sig": 31,
+    "crisis": -44
+   },
+   {
+    "t": "META",
+    "n": "Meta Platforms",
+    "cat": "Acción",
+    "tipo": "Redes sociales e IA",
+    "ter": 0,
+    "nvda": 0,
+    "mu": 10,
+    "h10": null,
+    "h20": null,
+    "bM": 1.2,
+    "bT": 1.1,
+    "bC": 0,
+    "sig": 40,
+    "crisis": -77
+   },
+   {
+    "t": "TSLA",
+    "n": "Tesla",
+    "cat": "Acción",
+    "tipo": "Autos eléctricos",
+    "ter": 0,
+    "nvda": 0,
+    "mu": 8,
+    "h10": null,
+    "h20": null,
+    "bM": 1.5,
+    "bT": 1.2,
+    "bC": 0,
+    "sig": 60,
+    "crisis": -73
+   },
+   {
+    "t": "BTC",
+    "n": "Bitcoin (vía ETF IBIT)",
+    "cat": "Cripto",
+    "tipo": "Cripto más grande",
+    "ter": 0.25,
+    "nvda": 0,
+    "mu": 10,
+    "h10": null,
+    "h20": null,
+    "bM": 1.0,
+    "bT": 0.5,
+    "bC": 1.0,
+    "sig": 50,
+    "crisis": -77
+   },
+   {
+    "t": "ETH",
+    "n": "Ethereum (vía ETF ETHA)",
+    "cat": "Cripto",
+    "tipo": "Cripto de contratos",
+    "ter": 0.25,
+    "nvda": 0,
+    "mu": 10,
+    "h10": null,
+    "h20": null,
+    "bM": 1.1,
+    "bT": 0.6,
+    "bC": 1.25,
+    "sig": 70,
+    "crisis": -80
    }
   ]
  }
@@ -1529,7 +1735,7 @@ footer a{color:var(--accent)}
     <button role="tab" id="t-sdirm" data-v="sdirm">SDIRM</button>
     <button role="tab" id="t-empresas" data-v="empresas">Empresas</button>
     <button role="tab" id="t-recomendacion" data-v="recomendacion">Recomendación</button>
-    <button role="tab" id="t-etf" data-v="etf">ETF</button>
+    <button role="tab" id="t-etf" data-v="etf">Portafolios</button>
     <button role="tab" id="t-notificacion" data-v="notificacion">Notificación</button>
   </nav>
 
@@ -1665,25 +1871,25 @@ footer a{color:var(--accent)}
   <!-- ETF -->
   <section class="view" id="v-etf" role="tabpanel" hidden>
     <div>
-      <div class="eyebrow">Simulador de portafolio ETF</div>
-      <h2 style="margin-top:4px">Cuánto puede crecer su portafolio y cuánto riesgo asume</h2>
-      <p class="lede" style="margin-top:8px">Arme dos portafolios con ETF: uno de largo plazo y otro de mediano o corto plazo. Ponga el monto inicial, el aporte mensual y el plazo; el simulador proyecta el saldo y mide el riesgo de cada uno. Con ETF puede tener NVIDIA sin comprar la acción completa.</p>
+      <div class="eyebrow">Simulador de portafolios</div>
+      <h2 style="margin-top:4px">Cuánto puede crecer y cuánto riesgo asume</h2>
+      <p class="lede" style="margin-top:8px">Tres portafolios según el plazo: largo plazo con ETF, mediano plazo con ETF y acciones para aprovechar la volatilidad, y un apartado de corto plazo en cripto. Ponga monto, aporte mensual y plazo; el simulador proyecta el saldo y mide el riesgo de cada uno.</p>
     </div>
     <div class="controls">
       <span class="note">Tipo de proyección</span>
       <span class="seg" role="group" aria-label="Tipo de proyección" id="etfModo">
-        <button data-m="mc" aria-pressed="true">Monte Carlo</button><button data-m="esc">Escenarios</button><button data-m="hist">Histórico 10 años</button>
+        <button data-m="mc" aria-pressed="true">Monte Carlo</button><button data-m="esc">Escenarios</button><button data-m="h10">Tendencia 10 años</button><button data-m="h20">Tendencia 20 años</button>
       </span>
       <span class="note" id="etfModoTxt"></span>
     </div>
     <div class="etfgrid" id="etfPf"></div>
-    <div class="read"><h3>Cómo leer el riesgo</h3><p><strong>Volatilidad</strong>: cuánto se mueve el portafolio en un año normal. <strong>Mal año</strong>: lo que podría perder en uno de cada 20 años. <strong>Crisis tipo 2022</strong>: la caída desde el máximo que tuvieron estos ETF en 2022. <strong>Probabilidad de pérdida</strong>: de 2.000 simulaciones, cuántas terminan el plazo con menos dinero del que usted aportó. A más plazo, menor probabilidad de pérdida: por eso lo más volátil conviene solo con horizonte largo.</p></div>
-    <div><h2>ETF disponibles</h2><p class="note" style="margin-top:6px" id="etfNota"></p></div>
+    <div class="read"><h3>Cómo leer el riesgo</h3><p><strong>Volatilidad</strong>: cuánto se mueve el portafolio en un año normal. <strong>Mal año</strong>: lo que podría perder en uno de cada 20 años. <strong>Crisis tipo 2022</strong>: la caída desde el máximo que tuvieron estos activos en 2022. <strong>Probabilidad de pérdida</strong>: de 2.000 simulaciones, cuántas terminan el plazo con menos dinero del que usted aportó. A más plazo, menor probabilidad de pérdida: lo más volátil (acciones sueltas y cripto) solo conviene con montos que pueda dejar quietos o perder.</p></div>
+    <div><h2>Activos disponibles</h2><p class="note" style="margin-top:6px" id="etfNota"></p></div>
     <div class="tbl"><table>
-      <thead><tr><th>ETF</th><th>Qué contiene</th><th class="r">Costo anual</th><th class="r">NVIDIA</th><th class="r">Rend. esperado</th><th class="r">Histórico 10 a.</th><th class="r">Volatilidad</th><th class="r">Crisis 2022</th></tr></thead>
+      <thead><tr><th>Activo</th><th>Qué es</th><th class="r">Costo anual</th><th class="r">NVIDIA</th><th class="r">Rend. esperado</th><th class="r">Tendencia 10 a.</th><th class="r">Tendencia 20 a.</th><th class="r">Volatilidad</th><th class="r">Crisis 2022</th></tr></thead>
       <tbody id="etfRows"></tbody>
     </table></div>
-    <div class="read"><h3>Para tener NVIDIA con poco dinero</h3><p>SMH tiene cerca de 17% en NVIDIA y el resto en otros fabricantes de chips (TSMC, Broadcom, Micron), así que sube y baja con todo el sector. QQQ y QQQM siguen el mismo índice Nasdaq-100; QQQM cuesta menos al año y su precio por unidad es más bajo, mejor para aportes de USD 50. VOO y QQQ comparten muchas de las mismas empresas grandes: tener los dos concentra en tecnología. Muchos brókers venden fracciones de ETF, así que con USD 50 al mes se puede comprar cualquiera. Si cambia de bróker, pida la transferencia de sus títulos (en EE.UU. se llama ACATS) en lugar de vender: así no paga impuestos ni pierde días fuera del mercado.</p></div>
+    <div class="read"><h3>Notas para elegir</h3><p><strong>Tendencia 20 años</strong>: el S&P 500 rindió 10,67% anual y el Nasdaq-100 15,3% con dividendos; es la referencia más realista para el largo plazo porque incluye las crisis de 2008, 2020 y 2022. <strong>Acciones sueltas</strong>: no se muestra su histórico a propósito: NVIDIA o Tesla multiplicaron su precio en la última década, pero repetirlo es improbable y elegir ganadoras después de que ganaron sesga la proyección. <strong>Cripto</strong>: se simula con los ETF al contado (IBIT para bitcoin, ETHA para ethereum), que se compran en el bróker como cualquier ETF; puede caer 70-80% como en 2022. <strong>Sin CFD ni apalancamiento</strong>: el simulador es para comprar y mantener; el trading con CFD es otro tema. QQQ y QQQM siguen el mismo índice: QQQM cuesta menos y su unidad es más barata. Muchos brókers venden fracciones, así que con USD 50 al mes se puede comprar cualquier activo. Si cambia de bróker, pida la transferencia de sus títulos (ACATS) en vez de vender.</p></div>
   </section>
 
   <!-- NOTIFICACIÓN -->
@@ -2062,82 +2268,92 @@ Información referencial, no constituye asesoría financiera.`;
 /* ===== ETF ===== */
 (function(){
  const E=(D.etf&&D.etf.lista)||[]; if(!E.length) return;
- const SM=15, ST=18, rf=D.tbills['13s'];
+ const SM=15, ST=18, SC=50, rf=D.tbills['13s'];
  const by=Object.fromEntries(E.map(e=>[e.t,e]));
- E.forEach(e=>{e.sig=Math.sqrt((e.bM*SM)**2+(e.bT*ST)**2+e.e**2);});
- const DEF={A:{t:'Largo plazo',d:'Para el retiro: crecer durante muchos años con aportes mensuales.',monto:1000,aporte:50,anios:20,w:{VOO:60,QQQM:40}},
-            B:{t:'Mediano / corto plazo',d:'Con exposición a NVIDIA mediante ETF, para 2 a 5 años.',monto:500,aporte:50,anios:3,w:{SMH:50,QQQM:30,SGOV:20}}};
- let st={modo:'mc',A:JSON.parse(JSON.stringify(DEF.A)),B:JSON.parse(JSON.stringify(DEF.B))};
- try{const g=JSON.parse(localStorage.getItem('mpz-etf')||'null'); if(g&&g.A&&g.B) st=g;}catch(e){}
- const save=()=>{try{localStorage.setItem('mpz-etf',JSON.stringify(st));}catch(e){}};
+ E.forEach(e=>{const sys=(e.bM*SM)**2+(e.bT*ST)**2+((e.bC||0)*SC)**2; e.e=Math.sqrt(Math.max(0.25,e.sig**2-sys)); e.sig=Math.sqrt(sys+e.e**2);});
+ const DEF={A:{t:'Largo plazo',d:'ETF amplios para el retiro: crecer muchos años con aportes mensuales.',monto:50,aporte:50,plazo:30,u:'a',w:{VOO:50,QQQM:50},esc:{on:true,m:'g',u1:1000,a1:100,u2:2500,a2:200}},
+            B:{t:'Mediano plazo',d:'ETF y acciones con más volatilidad para 2 a 5 años, con NVIDIA incluida.',monto:500,aporte:50,plazo:3,u:'a',w:{SMH:30,QQQM:20,NVDA:20,AVGO:15,MSFT:15},esc:{on:false,m:'g',u1:1000,a1:100,u2:2500,a2:200}},
+            C:{t:'Corto plazo · cripto',d:'Apartado pequeño y especulativo de 6 a 18 meses. Solo dinero que pueda perder.',monto:200,aporte:20,plazo:12,u:'m',w:{BTC:70,ETH:30},esc:{on:false,m:'g',u1:500,a1:40,u2:1000,a2:60}}};
+ const clone=o=>JSON.parse(JSON.stringify(o));
+ let st={v:3,modo:'mc',A:clone(DEF.A),B:clone(DEF.B),C:clone(DEF.C)};
+ try{const g=JSON.parse(localStorage.getItem('mpz-pf3')||'null'); if(g&&g.v===3&&g.A&&g.B&&g.C) st=g;}catch(e){}
+ const save=()=>{try{localStorage.setItem('mpz-pf3',JSON.stringify(st));}catch(e){}};
  const usd=x=>(x<0?'-':'')+'USD '+fmt(Math.abs(x),0);
- const N=(()=>{let s2=null;return r=>{if(s2!==null){const v=s2;s2=null;return v;}let u=0,v=0;while(u===0)u=r();v=r();const m=Math.sqrt(-2*Math.log(u));s2=m*Math.sin(2*Math.PI*v);return m*Math.cos(2*Math.PI*v);};})();
+ let spare=null; const N=r=>{if(spare!==null){const v=spare;spare=null;return v;}let u=0;while(u===0)u=r();const v=r(),m=Math.sqrt(-2*Math.log(u));spare=m*Math.sin(2*Math.PI*v);return m*Math.cos(2*Math.PI*v);};
  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
  function calc(P){
   const tot=Object.values(P.w).reduce((a,b)=>a+(+b||0),0);
   const L=Object.entries(P.w).filter(([k,v])=>by[k]&&+v>0).map(([k,v])=>({e:by[k],w:(+v)/(tot||1)}));
-  const bM=L.reduce((a,x)=>a+x.w*x.e.bM,0), bT=L.reduce((a,x)=>a+x.w*x.e.bT,0);
-  const sig=Math.sqrt((bM*SM)**2+(bT*ST)**2+L.reduce((a,x)=>a+(x.w*x.e.e)**2,0));
+  const fb=k=>L.reduce((a,x)=>a+x.w*(x.e[k]||0),0);
+  const sig=Math.sqrt((fb('bM')*SM)**2+(fb('bT')*ST)**2+(fb('bC')*SC)**2+L.reduce((a,x)=>a+(x.w*x.e.e)**2,0));
   const mu=L.reduce((a,x)=>a+x.w*(x.e.mu-x.e.ter),0);
-  const hist=L.reduce((a,x)=>a+x.w*(x.e.hist!=null?x.e.hist:x.e.mu-x.e.ter),0);
-  const sinHist=L.filter(x=>x.e.hist==null).map(x=>x.e.t);
-  const ter=L.reduce((a,x)=>a+x.w*x.e.ter,0), nv=L.reduce((a,x)=>a+x.w*x.e.nvda,0), cr=L.reduce((a,x)=>a+x.w*x.e.crisis,0);
-  const yrs=Math.max(1,Math.round(+P.anios||1)), months=yrs*12, monto=Math.max(0,+P.monto||0), ap=Math.max(0,+P.aporte||0);
-  const aport=k=>monto+ap*k;
-  /* Monte Carlo: 2.000 trayectorias mensuales con dos factores (mercado y tecnología) */
-  const R=rng(20261202+yrs*7+Math.round(mu*100)), paths=2000, yv=Array.from({length:yrs+1},()=>new Float64Array(paths));
-  const c=L.map(x=>Math.log(1+(x.e.mu-x.e.ter)/100)/12-0.5*(x.e.sig/100)**2/12);
-  const s12=Math.sqrt(12); let loss=0;
+  const hk=st.modo==='h20'?'h20':'h10';
+  const hist=L.reduce((a,x)=>a+x.w*(x.e[hk]!=null?x.e[hk]:x.e.mu-x.e.ter),0);
+  const sinHist=L.filter(x=>x.e[hk]==null).map(x=>x.e.t);
+  const ter=fb('ter'), nv=fb('nvda'), cr=fb('crisis');
+  const months=Math.max(1,Math.round((+P.plazo||1)*(P.u==='a'?12:1))), step=months<=36?1:12, K=Math.floor(months/step);
+  const monto=Math.max(0,+P.monto||0), ap=Math.max(0,+P.aporte||0), X=P.esc||{};
+  const apFor=(v,inv,m)=>{if(!X.on) return ap; const g=X.m==='t'?m/12:v-inv; return g>=(+X.u2||Infinity)?(+X.a2||0):g>=(+X.u1||Infinity)?(+X.a1||0):ap;};
+  const R=rng(20261202+months*7+Math.round(mu*100)+L.length), paths=2000, yv=Array.from({length:K+1},()=>new Float64Array(paths)), yi=Array.from({length:K+1},()=>new Float64Array(paths)), fin=new Float64Array(paths), finI=new Float64Array(paths);
+  const c=L.map(x=>Math.log(1+(x.e.mu-x.e.ter)/100)/12-0.5*(x.e.sig/100)**2/12), s12=Math.sqrt(12); let loss=0;
   for(let p=0;p<paths;p++){
-   let v=monto; yv[0][p]=v;
+   let v=monto, inv=monto; yv[0][p]=v; yi[0][p]=inv;
    for(let m=1;m<=months;m++){
-    const zM=N(R), zT=N(R); let r=0;
-    for(let i=0;i<L.length;i++){const e=L[i].e; const lr=c[i]+((e.bM*SM*zM+e.bT*ST*zT+e.e*N(R))/100)/s12; r+=L[i].w*(Math.exp(lr)-1);}
-    v=v*(1+r)+ap; if(m%12===0) yv[m/12][p]=v;
+    const zM=N(R),zT=N(R),zC=N(R); let r=0;
+    for(let i=0;i<L.length;i++){const e=L[i].e; const lr=c[i]+((e.bM*SM*zM+e.bT*ST*zT+(e.bC||0)*SC*zC+e.e*N(R))/100)/s12; r+=L[i].w*(Math.exp(lr)-1);}
+    v=Math.max(0,v*(1+r)); const a=apFor(v,inv,m); v+=a; inv+=a; if(m%step===0){yv[m/step][p]=v; yi[m/step][p]=inv;}
    }
-   if(v<aport(months)) loss++;
+   fin[p]=v; finI[p]=inv; if(v<inv) loss++;
   }
   const pct=(arr,q)=>{const a=Array.from(arr).sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor(q*a.length))];};
   const band=yv.map(a=>[pct(a,.1),pct(a,.5),pct(a,.9)]);
-  const det=rate=>{const f=Math.pow(1+rate/100,1/12);const out=[monto];let v=monto;for(let m=1;m<=months;m++){v=v*f+ap;if(m%12===0)out.push(v);}return out;};
+  const ord=Array.from(fin.keys()).sort((x,y)=>fin[x]-fin[y]), invAt=q=>finI[ord[Math.min(paths-1,Math.floor(q*paths))]];
+  const invMed=yi.map(a=>pct(a,.5));
+  const det=rate=>{const f=Math.pow(1+Math.max(-99,rate)/100,1/12);const out=[monto],oi=[monto];let v=monto,inv=monto;for(let m=1;m<=months;m++){v=v*f;const a=apFor(v,inv,m);v+=a;inv+=a;if(m%step===0){out.push(v);oi.push(inv);}}out.inv=oi;return out;};
   let lines,lab;
-  if(st.modo==='mc'){lines=[band.map(b=>b[0]),band.map(b=>b[1]),band.map(b=>b[2])];lab=['Desfavorable (9 de 10 terminan mejor)','Lo más probable (mediana)','Favorable (1 de 10 termina mejor)'];}
+  if(st.modo==='mc'){lines=[band.map(b=>b[0]),band.map(b=>b[1]),band.map(b=>b[2])]; lines[0].inv=invMed.map((x,i)=>i<K?x:invAt(.1)); lines[1].inv=invMed; lines[2].inv=invMed.map((x,i)=>i<K?x:invAt(.9)); lines[1].inv=invMed.map((x,i)=>i<K?x:invAt(.5));lab=['Desfavorable (9 de 10 terminan mejor)','Lo más probable (mediana)','Favorable (1 de 10 termina mejor)'];}
   else if(st.modo==='esc'){lines=[det(mu-sig/2),det(mu),det(mu+sig/2)];lab=['Pesimista ('+fmt(mu-sig/2,1)+'% anual)','Base ('+fmt(mu,1)+'% anual)','Optimista ('+fmt(mu+sig/2,1)+'% anual)'];}
-  else {lines=[det(hist*0.5),det(hist),det(hist*1.25)];lab=['Mitad del histórico ('+fmt(hist*0.5,1)+'%)','Si se repite el pasado ('+fmt(hist,1)+'% anual)','Histórico +25% ('+fmt(hist*1.25,1)+'%)'];}
-  const varPct=Math.max(0,1.645*sig-mu);
+  else {const y=st.modo==='h20'?'20':'10';lines=[det(hist-sig/2),det(hist),det(hist+sig/2)];lab=['Tendencia menos ½ volatilidad ('+fmt(hist-sig/2,1)+'%)','Si sigue la tendencia de '+y+' años ('+fmt(hist,1)+'% anual)','Tendencia más ½ volatilidad ('+fmt(hist+sig/2,1)+'%)'];}
+  const varPct=Math.min(100,Math.max(0,1.645*sig-mu));
   const nivel=sig<6?['ok','Riesgo bajo']:sig<13?['wa','Riesgo moderado']:sig<20?['cr','Riesgo alto']:['cr','Riesgo muy alto'];
-  return {L,tot,sig,mu,hist,sinHist,ter,nv,cr,yrs,monto,ap,aport,band,lines,lab,ploss:loss/paths,varPct,nivel,sharpe:(mu-rf)/sig};
+  return {L,tot,sig,mu,hist,sinHist,ter,nv,cr,months,step,K,monto,ap,band,lines,lab,ploss:loss/paths,varPct,nivel,sharpe:(mu-rf)/sig};
  }
  function chart(r){
-  const W=520,H=200,l=58,rr=12,t=12,b=26, n=r.yrs;
-  const all=[...r.lines.flat(),...r.band.flat(),r.aport(n*12)]; const mx=Math.max(...all)*1.05||1;
-  const X=i=>l+i/n*(W-l-rr), Y=v=>t+(1-v/mx)*(H-t-b);
+  const W=520,H=200,l=58,rr=12,t=12,b=26, n=r.K;
+  const all=[...r.lines.flat(),...r.band.flat(),...r.lines[1].inv]; const mx=Math.max(...all)*1.05||1;
+  const X=i=>l+i/n*(W-l-rr), Y=v=>t+(1-Math.min(v,mx)/mx)*(H-t-b);
   const pth=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
   const ticks=[0,.25,.5,.75,1].map(q=>mx*q);
-  let g=ticks.map(v=>`<line x1="${l}" x2="${W-rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">${v>=1e6?fmt(v/1e6,1)+'M':v>=1e3?fmt(v/1e3,0)+'k':fmt(v,0)}</text>`).join('');
-  const step=n<=5?1:n<=10?2:5;
-  for(let i=0;i<=n;i+=step) g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">${i===0?'hoy':i+'a'}</text>`;
-  const ap=Array.from({length:n+1},(_,i)=>r.aport(i*12));
-  const bandP='M'+r.band.map((x,i)=>X(i).toFixed(1)+' '+Y(x[2]).toFixed(1)).join(' L')+' L'+[...r.band].map((x,i)=>[i,x]).reverse().map(([i,x])=>X(i).toFixed(1)+' '+Y(x[0]).toFixed(1)).join(' L')+' Z';
-  g+=`<path d="${bandP}" fill="var(--accent)" fill-opacity=".13"/>`;
-  g+=`<path d="${pth(ap)}" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+  let g=ticks.map(v=>`<line x1="${l}" x2="${W-rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">${v>=1e6?fmt(v/1e6,1)+'M':v>=1e3?fmt(v/1e3,v>=1e4?0:1)+'k':fmt(v,0)}</text>`).join('');
+  const unit=r.step===1?'m':'a', ev=n<=6?1:n<=12?2:n<=24?4:n<=36?6:n<=10?2:5;
+  for(let i=0;i<=n;i+=ev) g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">${i===0?'hoy':i+unit}</text>`;
+  const ap=r.lines[1].inv;
+  const bandP='M'+r.band.map((x,i)=>X(i).toFixed(1)+' '+Y(x[2]).toFixed(1)).join(' L')+' L'+r.band.map((x,i)=>[i,x]).reverse().map(([i,x])=>X(i).toFixed(1)+' '+Y(x[0]).toFixed(1)).join(' L')+' Z';
+  g+=`<path d="${bandP}" fill="var(--accent)" fill-opacity=".13"/><path d="${pth(ap)}" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 4"/>`;
   g+=`<path d="${pth(r.lines[0])}" fill="none" stroke="var(--down)" stroke-width="1.4"/><path d="${pth(r.lines[2])}" fill="none" stroke="var(--up)" stroke-width="1.4"/><path d="${pth(r.lines[1])}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Proyección del portafolio">${g}</svg><p class="note">Línea celeste: ${r.lab[1].toLowerCase()}. Verde y roja: los otros dos escenarios. Banda: 80% de las simulaciones. Punteada: lo que usted aporta.</p>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Proyección del portafolio">${g}</svg><p class="note">Celeste: ${r.lab[1].toLowerCase()}. Verde y roja: los otros dos escenarios. Banda: 80% de las simulaciones. Punteada: lo que usted aporta.</p>`;
  }
+ const CATS=[['ETF','ETF'],['Acción','Acciones'],['Cripto','Cripto']];
  function card(k){
-  const P=st[k], r=calc(P), fin=r.lines.map(a=>a[a.length-1]), inv=r.aport(r.yrs*12);
-  const rows=E.map(e=>{const v=P.w[e.t]||0;return `<div class="wrow ${v>0?'':'off'}"><span><b>${e.t}</b> ${e.n}</span><input type="number" min="0" max="100" step="5" value="${v}" data-k="${k}" data-t="${e.t}" aria-label="Porcentaje en ${e.t}"></div>`;}).join('');
-  const sumOk=Math.round(r.tot)===100;
+  const P=st[k]; P.esc=P.esc||{on:false,m:'g',u1:1000,a1:100,u2:2500,a2:200}; const r=calc(P), fin=r.lines.map(a=>a[a.length-1]), invs=r.lines.map(a=>a.inv[a.inv.length-1]), inv=invs[1], X=P.esc;
+  const rows=CATS.map(([c,lbl])=>`<div class="note" style="margin-top:6px;color:var(--accent);font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase">${lbl}</div>`+E.filter(e=>e.cat===c).map(e=>{const v=P.w[e.t]||0;return `<div class="wrow ${v>0?'':'off'}"><span><b>${e.t}</b> ${e.n}</span><input type="number" min="0" max="100" step="5" value="${v}" data-k="${k}" data-t="${e.t}" aria-label="Porcentaje en ${e.t}"></div>`;}).join('')).join('');
+  const sumOk=Math.round(r.tot)===100, pl=r.months>=12&&r.months%12===0?(r.months/12)+(r.months===12?' año':' años'):r.months+' meses';
   return `<article class="pf"><div class="top"><h2>${k} · ${P.t}</h2><span class="pill ${r.nivel[0]} risk">${r.nivel[1]}</span></div>
    <p class="note">${P.d}</p>
    <div class="pfin"><label>Monto inicial (USD)<input type="number" min="0" step="50" value="${P.monto}" data-k="${k}" data-f="monto"></label>
     <label>Aporte mensual (USD)<input type="number" min="0" step="10" value="${P.aporte}" data-k="${k}" data-f="aporte"></label>
-    <label>Plazo (años)<input type="number" min="1" max="40" step="1" value="${P.anios}" data-k="${k}" data-f="anios"></label></div>
-   <details open><summary>ETF y porcentajes <span class="wsum ${sumOk?'pos':'neg'}">(suma ${fmt(r.tot,0)}%${sumOk?'':' · se ajusta a 100%'})</span></summary><div class="wrows" style="margin-top:10px">${rows}</div></details>
-   <div class="scen">${[0,1,2].map(i=>`<div class="${i===1?'base':''}"><span class="note">${r.lab[i]}</span><span class="big ${fin[i]>=inv?'pos':'neg'}">${usd(fin[i])}</span><span class="note num">${fin[i]>=inv?'+':''}${usd(fin[i]-inv)} sobre lo aportado</span></div>`).join('')}</div>
+    <label>Plazo<span style="display:flex;gap:4px"><input type="number" min="1" max="480" step="1" value="${P.plazo}" data-k="${k}" data-f="plazo"><select data-k="${k}" data-f="u" style="font:inherit;font-family:var(--mono);background:var(--paper);color:var(--ink);border:1px solid var(--rule)"><option value="a" ${P.u==='a'?'selected':''}>años</option><option value="m" ${P.u==='m'?'selected':''}>meses</option></select></span></label></div>
+   <div class="note" style="display:flex;flex-direction:column;gap:6px;border:1px solid var(--rule);padding:10px 12px">
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:500"><input type="checkbox" ${X.on?'checked':''} data-k="${k}" data-e="on"> Subir el aporte mensual
+     <select data-k="${k}" data-e="m" style="font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--rule)"><option value="g" ${X.m!=='t'?'selected':''}>cuando el portafolio gane</option><option value="t" ${X.m==='t'?'selected':''}>a partir del año (p. ej. al subir el sueldo)</option></select></label>
+    ${X.on?[1,2].map(j=>`<span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${X.m==='t'?'Desde el año':'Al ganar USD'} <input type="number" min="0" step="${X.m==='t'?1:100}" value="${X['u'+j]}" data-k="${k}" data-e="u${j}" style="width:90px"> aportar USD <input type="number" min="0" step="10" value="${X['a'+j]}" data-k="${k}" data-e="a${j}" style="width:80px"> al mes</span>`).join('')+`<span>${X.m==='t'?'Cuenta desde hoy.':'Ganancia = saldo menos todo lo que usted ha aportado; se revisa cada mes.'}</span>`:''}
+   </div>
+   <details><summary>Activos y porcentajes <span class="wsum ${sumOk?'pos':'neg'}">(${r.L.map(x=>x.e.t+' '+fmt(x.w*100,0)+'%').join(' · ')||'vacío'}${sumOk?'':' · suma '+fmt(r.tot,0)+'%, se ajusta a 100%'})</span></summary><div class="wrows" style="margin-top:6px">${rows}</div></details>
+   <div class="scen">${[0,1,2].map(i=>`<div class="${i===1?'base':''}"><span class="note">${r.lab[i]}</span><span class="big ${fin[i]>=invs[i]?'pos':'neg'}">${usd(fin[i])}</span><span class="note num">${fin[i]>=invs[i]?'+':''}${usd(fin[i]-invs[i])} sobre ${usd(invs[i])} aportados</span></div>`).join('')}</div>
    ${chart(r)}
    <div class="kv"><span>Usted aporta en total</span><span>${usd(inv)}</span>
     <span>Rendimiento esperado anual (neto de costos)</span><span>${fmt(r.mu,1)}%</span>
+    ${st.modo==='h10'||st.modo==='h20'?`<span>Tendencia histórica usada</span><span>${fmt(r.hist,1)}% anual</span>`:''}
     <span>Volatilidad anual</span><span>${fmt(r.sig,1)}%</span>
     <span>En un mal año (1 de cada 20) podría perder</span><span class="neg">-${fmt(r.varPct,0)}% · ${usd(r.monto*r.varPct/100)} hoy</span>
     <span>Caída en una crisis como 2022</span><span class="neg">${fmt(r.cr,0)}% · ${usd(Math.abs(r.monto*r.cr/100))} hoy</span>
@@ -2145,23 +2361,25 @@ Información referencial, no constituye asesoría financiera.`;
     <span>Exposición a NVIDIA</span><span>${fmt(r.nv,1)}% · ${usd(r.monto*r.nv/100)} hoy</span>
     <span>Costo anual de los ETF</span><span>${fmt(r.ter,2)}% · ${usd(r.monto*r.ter/100)} al año</span>
     <span>Rendimiento por unidad de riesgo</span><span>${fmt(r.sharpe,2)}</span></div>
-   ${st.modo==='hist'&&r.sinHist.length?`<p class="note">Sin histórico verificado para ${r.sinHist.join(', ')}: se usó su rendimiento esperado.</p>`:''}
+   ${(st.modo==='h10'||st.modo==='h20')&&r.sinHist.length?`<p class="note">Sin tendencia verificada de ${st.modo==='h20'?'20':'10'} años para ${r.sinHist.join(', ')}: se usó su rendimiento esperado.</p>`:''}
    <button class="btn" type="button" data-reset="${k}" style="background:none;color:var(--accent)">Volver al ejemplo</button></article>`;
  }
- const txt={mc:'2.000 simulaciones con la volatilidad de cada ETF: muestra un rango probable, no un solo número.',esc:'Rendimiento esperado, más y menos media volatilidad cada año.',hist:'Repite el rendimiento anual de los últimos 10 años. El pasado no garantiza el futuro: fue una década excepcional para tecnología.'};
+ const txt={mc:'2.000 simulaciones con la volatilidad de cada activo: muestra un rango probable, no un solo número.',esc:'Rendimiento esperado, más y menos media volatilidad cada año.',h10:'Repite el rendimiento anual de los últimos 10 años: una década excepcional para tecnología.',h20:'Repite el rendimiento anual de los últimos 20 años, que incluye las crisis de 2008, 2020 y 2022: la referencia más realista para el largo plazo.'};
  function render(){
   document.querySelectorAll('#etfModo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.modo));
-  $('#etfModoTxt').textContent=txt[st.modo];
+  $('#etfModoTxt').textContent=txt[st.modo]||'';
   const open=[...document.querySelectorAll('#etfPf details')].map(d=>d.open);
-  $('#etfPf').innerHTML=card('A')+card('B');
-  if(open.length) document.querySelectorAll('#etfPf details').forEach((d,i)=>{d.open=!!open[i];});
+  $('#etfPf').innerHTML=card('A')+card('B')+card('C');
+  document.querySelectorAll('#etfPf details').forEach((d,i)=>{d.open=open.length?!!open[i]:false;});
  }
- $('#etfPf').addEventListener('change',e=>{const i=e.target; if(!i.dataset.k) return; const P=st[i.dataset.k];
-  if(i.dataset.f) P[i.dataset.f]=Math.max(0,+i.value||0); else if(i.dataset.t){const v=Math.max(0,Math.min(100,+i.value||0)); if(v>0) P.w[i.dataset.t]=v; else delete P.w[i.dataset.t];}
+ $('#etfPf').addEventListener('change',e=>{const i=e.target; if(!i.dataset||!i.dataset.k) return; const P=st[i.dataset.k];
+  if(i.dataset.e){P.esc=P.esc||{}; const f=i.dataset.e; P.esc[f]=f==='on'?i.checked:f==='m'?i.value:Math.max(0,+i.value||0);}
+  else if(i.dataset.f==='u') P.u=i.value; else if(i.dataset.f) P[i.dataset.f]=Math.max(0,+i.value||0);
+  else if(i.dataset.t){const v=Math.max(0,Math.min(100,+i.value||0)); if(v>0) P.w[i.dataset.t]=v; else delete P.w[i.dataset.t];}
   save(); render();});
- $('#etfPf').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.reset; if(!k) return; st[k]=JSON.parse(JSON.stringify(DEF[k])); save(); render();});
+ $('#etfPf').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.reset; if(!k) return; st[k]=clone(DEF[k]); save(); render();});
  document.querySelectorAll('#etfModo button').forEach(b=>b.addEventListener('click',()=>{st.modo=b.dataset.m; save(); render();}));
- $('#etfRows').innerHTML=E.map(e=>`<tr><td><strong>${e.t}</strong><small>${e.n}</small></td><td>${e.tipo}</td><td class="r num">${fmt(e.ter,2)}%</td><td class="r num">${e.nvda?fmt(e.nvda,1)+'%':'—'}</td><td class="r num">${fmt(e.mu,1)}%</td><td class="r num">${e.hist!=null?fmt(e.hist,1)+'%':'—'}</td><td class="r num">${fmt(e.sig,0)}%</td><td class="r num neg">${e.crisis?fmt(e.crisis,0)+'%':'0%'}</td></tr>`).join('');
+ $('#etfRows').innerHTML=CATS.map(([c,lbl])=>`<tr class="grp"><td colspan="9">${lbl}</td></tr>`+E.filter(e=>e.cat===c).map(e=>`<tr><td><strong>${e.t}</strong><small>${e.n}</small></td><td>${e.tipo}</td><td class="r num">${e.ter?fmt(e.ter,2)+'%':'—'}</td><td class="r num">${e.nvda?fmt(e.nvda,1)+'%':'—'}</td><td class="r num">${fmt(e.mu,1)}%</td><td class="r num">${e.h10!=null?fmt(e.h10,1)+'%':'—'}</td><td class="r num">${e.h20!=null?fmt(e.h20,1)+'%':'—'}</td><td class="r num">${fmt(e.sig,0)}%</td><td class="r num neg">${e.crisis?fmt(e.crisis,0)+'%':'0%'}</td></tr>`).join('')).join('');
  $('#etfNota').textContent='Datos al '+D.etf.fecha.split('-').reverse().join('/')+'. '+D.etf.nota+' Información referencial, no es asesoría financiera.';
  render();
 })();
@@ -2188,7 +2406,7 @@ show((location.hash||'').slice(1));
 function show(t,b){msg.textContent=t;bar.hidden=false;up.hidden=!b;}
 if(!('serviceWorker' in navigator)){return;}
 navigator.serviceWorker.register('sw.js').then(function(reg){
-  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261202-etf');setTimeout(function(){bar.hidden=true},5000);});
+  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261202-pf3');setTimeout(function(){bar.hidden=true},5000);});
   reg.addEventListener('updatefound',function(){var w=reg.installing;w&&w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller){show('Nueva versión disponible',true);up.onclick=function(){w.postMessage('skip');};}});});
   reg.update();
 }).catch(function(){});
