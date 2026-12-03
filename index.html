@@ -1792,7 +1792,7 @@ footer a{color:var(--accent)}
     </div>
     <div class="simres" id="simRes" aria-live="polite"></div>
     <div class="recos">
-      <div><h2>Recomendaciones del día</h2><p class="note" style="margin-top:6px">Lo que conviene hacer hoy con el perfil elegido, combinando la cartera base con las señales del SDIRM y las empresas sólidas de la pestaña Empresas. Cambia si mueve los pesos en la pestaña SDIRM.</p></div>
+      <div><h2>Recomendaciones del día</h2><p class="note" style="margin-top:6px">Lo que conviene hacer hoy con el perfil elegido, combinando la cartera base con las señales del SDIRM, las empresas sólidas de la pestaña Empresas, las señales de mercado por activo (analistas, RSI y medias móviles) y las IPO en seguimiento. Cambia si mueve los pesos en la pestaña SDIRM.</p></div>
       <div class="tbl"><table>
         <thead><tr><th>Acción</th><th>Activo</th><th class="r">SDIRM</th><th>Motivo</th><th>Cuándo salir</th></tr></thead>
         <tbody id="recoRows"></tbody>
@@ -2197,8 +2197,40 @@ function renderRecos(){
     if(o.dir==='comprar'){ if(o.sc>=75){a='Comprar';c='var(--up)'} else if(o.sc>=60){a='Incrementar poco a poco';c='var(--up)'} else {a='Mantener';c='var(--muted)'} }
     else { if(o.sc>=75){a='Evitar / reducir';c='var(--down)'} else if(o.sc>=60){a='Subponderar';c='var(--warn)'} else {a='No invertir';c='var(--muted)'} }
     return `<tr><td><span class="act" style="color:${c}">${a}</span></td><td><strong>${o.n}</strong>${o.emp?' <span class="pill ne">Empresa</span>':''}<small>${o.m}</small></td><td class="r num">${fmt(o.sc,0)}</td><td style="min-width:260px">${o.h}</td><td class="note" style="min-width:200px">${o.x}</td></tr>`;}).join('');
-  el.innerHTML=base+rows;
+  el.innerHTML=base+rows+recoSenales(k)+recoIpos(k);
   renderAlerta();
+}
+/* Señales por activo e IPO -> recomendaciones del día */
+function senPF(){return {conservador:['VOO','QQQ','QQQM'],moderado:['VOO','QQQ','QQQM','XLK','SCHD','MSFT','GOOGL','AAPL','AMZN','META'],agresivo:null};}
+function recoSenales(k){
+  const SA=(D.senales&&D.senales.activos)||{}, L=(D.etf&&D.etf.lista)||[], nm=t=>(L.find(e=>e.t===t)||{}).n||t;
+  const TECH=['QQQ','QQQM','XLK','SMH','NVDA','AVGO','AMD','MSFT','AAPL','AMZN','GOOGL','META','TSLA'], iaR=OPP.some(o=>/IA/.test(o.n)&&o.dir==='evitar'&&scoreOf(o)>=75);
+  const lst=Object.entries(SA).filter(([t])=>!senPF()[k]||senPF()[k].includes(t)); if(!lst.length) return '';
+  const rows=lst.map(([t,a])=>{let ac,c,ord,num,why,x;
+    const vs=a.ma50!=null?(a.precio/a.ma50-1)*100:null;
+    if(a.up!=null){num=(a.up>0?'+':'')+fmt(a.up,0)+'%';
+      if(a.up>=40){ac='Comprar de a poco';c='var(--up)';ord=1;} else if(a.up>=20){ac='Incrementar poco a poco';c='var(--up)';ord=2;} else if(a.up>=0){ac='Mantener';c='var(--muted)';ord=4;} else {ac='No comprar ahora';c='var(--warn)';ord=5;}
+      why=`${a.cons||'Consenso'} de ${a.nA||'—'} analistas: objetivo ${fmt(a.obj,2)} frente a ${fmt(a.precio,2)} (${a.fp}), potencial ${num}.`+(a.rsi!=null?` RSI ${fmt(a.rsi,0)}.`:'')+' El objetivo de analistas suele ser optimista.';
+      x='Salir si cae 25% desde su compra o si los analistas bajan el objetivo por debajo del precio.';}
+    else if(a.rsi!=null){num='RSI '+fmt(a.rsi,0);
+      if(a.rsi<30){ac='Comprar de a poco';c='var(--up)';ord=1;why=`Sobreventa: RSI ${fmt(a.rsi,0)}`;} else if(vs!=null&&vs<0){ac='Mantener aporte mensual';c='var(--accent)';ord=3;why=`Precio bajo su media de 50 días (${fmt(vs,1)}%): el aporte mensual compra más barato`;} else if(a.rsi>70){ac='Esperar';c='var(--warn)';ord=5;why=`Sobrecompra: RSI ${fmt(a.rsi,0)}`;} else {ac='Mantener aporte mensual';c='var(--accent)';ord=3;why='Sin señal técnica fuerte';}
+      why+=`; ${fmt(a.precio,2)} al ${a.fp}`+(a.dd!=null?`, ${fmt(a.dd,1)}% bajo su máximo reciente`:'')+'.';
+      x='Revisar si el RSI pasa de 70 o si cae más de 20% desde su máximo.';}
+    else return null;
+    if(iaR&&TECH.includes(t)&&ord<=2){ac=ord===1?'Comprar solo poco':'Incrementar con cautela';c='var(--warn)';why+=' Ojo: el SDIRM marca riesgo de burbuja en las megacaps de IA; limite el monto y compre en partes.';}
+    return {ord,html:`<tr><td><span class="act" style="color:${c}">${ac}</span></td><td><strong>${t}</strong> <span class="pill ne">Señal</span><small>${nm(t)}</small></td><td class="r num">${num}</td><td style="min-width:260px">${why}</td><td class="note" style="min-width:200px">${x}</td></tr>`};}).filter(Boolean).sort((a,b)=>a.ord-b.ord);
+  return rows.length?`<tr class="grp"><td colspan="5">Señales de mercado por activo</td></tr>`+rows.map(r=>r.html).join(''):'';
+}
+function recoIpos(k){
+  if(k==='conservador') return '';
+  const IP=(D.ipos&&D.ipos.lista)||[]; if(!IP.length) return '';
+  return `<tr class="grp"><td colspan="5">IPO y mercado privado</td></tr>`+IP.map(x=>{let ac,c,why,ex;
+    const e=x.estado||'';
+    if(e.startsWith('Cotiza')){ if(/FDA/.test(e)){ac=k==='agresivo'?'Especular con poco':'Solo vigilar';c=k==='agresivo'?'var(--warn)':'var(--muted)';ex='Evento binario: una negativa de la FDA puede bajar la acción a la mitad. Máximo 1-2% del portafolio.';}
+      else {ac=k==='agresivo'?'Posición pequeña':'Esperar';c=k==='agresivo'?'var(--warn)':'var(--muted)';ex='Las acciones recién listadas son muy volátiles; esperar sus primeros resultados y el fin del bloqueo de venta de internos.';} }
+    else if(e.startsWith('Sin')){ac='Solo seguimiento';c='var(--muted)';ex='No se puede comprar en bolsa; revisar si anuncia su salida.';}
+    else {ac='Vigilar';c='var(--accent)';ex='Esperar el rango de precio y el prospecto final (424B4) antes de decidir; no comprar el primer día.';}
+    return `<tr><td><span class="act" style="color:${c}">${ac}</span></td><td><strong>${x.n}</strong> <span class="pill ne">IPO</span><small>${x.t} · ${e}</small></td><td class="r num">—</td><td style="min-width:260px">${x.dato} Próximo hito: ${x.hito}.</td><td class="note" style="min-width:200px">${ex}</td></tr>`;}).join('');
 }
 renderPerf();
 
@@ -2447,7 +2479,7 @@ show((location.hash||'').slice(1));
 function show(t,b){msg.textContent=t;bar.hidden=false;up.hidden=!b;}
 if(!('serviceWorker' in navigator)){return;}
 navigator.serviceWorker.register('sw.js').then(function(reg){
-  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261203-reco');setTimeout(function(){bar.hidden=true},5000);});
+  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261203-recos');setTimeout(function(){bar.hidden=true},5000);});
   reg.addEventListener('updatefound',function(){var w=reg.installing;w&&w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller){show('Nueva versión disponible',true);up.onclick=function(){w.postMessage('skip');};}});});
   reg.update();
 }).catch(function(){});
