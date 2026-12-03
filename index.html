@@ -1751,7 +1751,6 @@ footer a{color:var(--accent)}
     <button role="tab" id="t-sdirm" data-v="sdirm">SDIRM</button>
     <button role="tab" id="t-empresas" data-v="empresas">Empresas</button>
     <button role="tab" id="t-recomendacion" data-v="recomendacion">Recomendación</button>
-    <button role="tab" id="t-etf" data-v="etf">Portafolios</button>
     <button role="tab" id="t-notificacion" data-v="notificacion">Notificación</button>
   </nav>
 
@@ -1827,6 +1826,41 @@ footer a{color:var(--accent)}
       <thead><tr><th>Instrumento</th><th>Tipo de riesgo</th><th class="r">Rendimiento / precio</th><th class="r">Sensibilidad a la bolsa</th><th>Por qué hoy</th></tr></thead>
       <tbody id="instr"></tbody>
     </table></div>
+    <!-- PORTAFOLIOS (dentro de Recomendación) -->
+    <div id="v-etf" style="display:flex;flex-direction:column;gap:26px;border-top:1px solid var(--rule);padding-top:26px">
+    <div>
+      <div class="eyebrow">Simulador de portafolios</div>
+      <h2 style="margin-top:4px">Cuánto puede crecer y cuánto riesgo asume</h2>
+      <p class="lede" style="margin-top:8px">Tres portafolios según el plazo: largo plazo con ETF, mediano plazo con ETF y acciones para aprovechar la volatilidad, y un apartado de corto plazo en cripto. Ponga monto, aporte mensual y plazo; el simulador proyecta el saldo y mide el riesgo de cada uno.</p>
+    </div>
+    <div class="controls">
+      <span class="note">Tipo de proyección</span>
+      <span class="seg" role="group" aria-label="Tipo de proyección" id="etfModo">
+        <button data-m="mc" aria-pressed="true">Monte Carlo</button><button data-m="esc">Escenarios</button><button data-m="h10">Tendencia 10 años</button><button data-m="h20">Tendencia 20 años</button>
+      </span>
+      <span class="note" id="etfModoTxt"></span>
+    </div>
+    <div class="etfgrid" id="etfPf"></div>
+    <div class="read"><h3>Cómo leer el riesgo</h3><p><strong>Volatilidad</strong>: cuánto se mueve el portafolio en un año normal. <strong>Mal año</strong>: lo que podría perder en uno de cada 20 años. <strong>Crisis tipo 2022</strong>: la caída desde el máximo que tuvieron estos activos en 2022. <strong>Probabilidad de pérdida</strong>: de 2.000 simulaciones, cuántas terminan el plazo con menos dinero del que usted aportó. A más plazo, menor probabilidad de pérdida: lo más volátil (acciones sueltas y cripto) solo conviene con montos que pueda dejar quietos o perder.</p></div>
+    <div><h2>Señales de mercado por activo</h2><p class="note" style="margin-top:6px" id="senNota"></p></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Activo</th><th class="r">Precio</th><th class="r">Objetivo analistas</th><th class="r">Potencial</th><th>Consenso</th><th class="r">RSI 14</th><th class="r">vs media 50 d</th><th class="r">Caída desde máximo</th><th>Lectura</th></tr></thead>
+      <tbody id="senRows"></tbody>
+    </table></div>
+    <div><h2>IPO y mercado privado</h2><p class="note" style="margin-top:6px">Empresas por salir a bolsa o recién listadas. Seguimiento con los documentos S-1, S-1/A y 424B4 de la SEC y los comunicados oficiales.</p></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Empresa</th><th>Estado</th><th>Qué se sabe</th><th>Próximo hito</th><th>Fuente</th></tr></thead>
+      <tbody id="ipoRows"></tbody>
+    </table></div>
+    <div class="alerts" id="titRows"></div>
+    <div><h2>Activos disponibles</h2><p class="note" style="margin-top:6px" id="etfNota"></p></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Activo</th><th>Qué es</th><th class="r">Costo anual</th><th class="r">NVIDIA</th><th class="r">Rend. esperado</th><th class="r">Tendencia 10 a.</th><th class="r">Tendencia 20 a.</th><th class="r">Volatilidad</th><th class="r">Crisis 2022</th></tr></thead>
+      <tbody id="etfRows"></tbody>
+    </table></div>
+    <div class="read"><h3>Fuentes de datos</h3><div id="fuenteList" style="display:flex;flex-direction:column;gap:6px"></div></div>
+    <div class="read"><h3>Notas para elegir</h3><p><strong>Tendencia 20 años</strong>: el S&P 500 rindió 10,67% anual y el Nasdaq-100 15,3% con dividendos; es la referencia más realista para el largo plazo porque incluye las crisis de 2008, 2020 y 2022. <strong>Acciones sueltas</strong>: no se muestra su histórico a propósito: NVIDIA o Tesla multiplicaron su precio en la última década, pero repetirlo es improbable y elegir ganadoras después de que ganaron sesga la proyección. <strong>Cripto</strong>: se simula con los ETF al contado (IBIT para bitcoin, ETHA para ethereum), que se compran en el bróker como cualquier ETF; puede caer 70-80% como en 2022. <strong>Sin CFD ni apalancamiento</strong>: el simulador es para comprar y mantener; el trading con CFD es otro tema. QQQ y QQQM siguen el mismo índice: QQQM cuesta menos y su unidad es más barata. Muchos brókers venden fracciones, así que con USD 50 al mes se puede comprar cualquier activo. Si cambia de bróker, pida la transferencia de sus títulos (ACATS) en vez de vender.</p></div>
+    </div>
   </section>
 
   <!-- SDIRM -->
@@ -1882,42 +1916,6 @@ footer a{color:var(--accent)}
       <tbody id="empRows"></tbody>
     </table></div>
     <div class="read"><h3>Cómo usar esta lista</h3><p>Rentabilidad estimada = dividendo anual + crecimiento reciente del dividendo, cuando se conoce; no incluye la subida o bajada del precio. Hoy una Letra del Tesoro de EE.UU. a 52 semanas rinde <span id="empTb"></span>, más que el dividendo de estas empresas: las acciones sólidas compensan con crecimiento del dividendo y protección ante la inflación a largo plazo, pero su precio sí puede caer. Para comprar acciones de EE.UU. desde Ecuador se usa una casa de valores con acceso internacional o un bróker regulado; Corporación Favorita se compra en la Bolsa de Quito o Guayaquil.</p></div>
-  </section>
-
-  <!-- ETF -->
-  <section class="view" id="v-etf" role="tabpanel" hidden>
-    <div>
-      <div class="eyebrow">Simulador de portafolios</div>
-      <h2 style="margin-top:4px">Cuánto puede crecer y cuánto riesgo asume</h2>
-      <p class="lede" style="margin-top:8px">Tres portafolios según el plazo: largo plazo con ETF, mediano plazo con ETF y acciones para aprovechar la volatilidad, y un apartado de corto plazo en cripto. Ponga monto, aporte mensual y plazo; el simulador proyecta el saldo y mide el riesgo de cada uno.</p>
-    </div>
-    <div class="controls">
-      <span class="note">Tipo de proyección</span>
-      <span class="seg" role="group" aria-label="Tipo de proyección" id="etfModo">
-        <button data-m="mc" aria-pressed="true">Monte Carlo</button><button data-m="esc">Escenarios</button><button data-m="h10">Tendencia 10 años</button><button data-m="h20">Tendencia 20 años</button>
-      </span>
-      <span class="note" id="etfModoTxt"></span>
-    </div>
-    <div class="etfgrid" id="etfPf"></div>
-    <div class="read"><h3>Cómo leer el riesgo</h3><p><strong>Volatilidad</strong>: cuánto se mueve el portafolio en un año normal. <strong>Mal año</strong>: lo que podría perder en uno de cada 20 años. <strong>Crisis tipo 2022</strong>: la caída desde el máximo que tuvieron estos activos en 2022. <strong>Probabilidad de pérdida</strong>: de 2.000 simulaciones, cuántas terminan el plazo con menos dinero del que usted aportó. A más plazo, menor probabilidad de pérdida: lo más volátil (acciones sueltas y cripto) solo conviene con montos que pueda dejar quietos o perder.</p></div>
-    <div><h2>Señales de mercado por activo</h2><p class="note" style="margin-top:6px" id="senNota"></p></div>
-    <div class="tbl"><table>
-      <thead><tr><th>Activo</th><th class="r">Precio</th><th class="r">Objetivo analistas</th><th class="r">Potencial</th><th>Consenso</th><th class="r">RSI 14</th><th class="r">vs media 50 d</th><th class="r">Caída desde máximo</th><th>Lectura</th></tr></thead>
-      <tbody id="senRows"></tbody>
-    </table></div>
-    <div><h2>IPO y mercado privado</h2><p class="note" style="margin-top:6px">Empresas por salir a bolsa o recién listadas. Seguimiento con los documentos S-1, S-1/A y 424B4 de la SEC y los comunicados oficiales.</p></div>
-    <div class="tbl"><table>
-      <thead><tr><th>Empresa</th><th>Estado</th><th>Qué se sabe</th><th>Próximo hito</th><th>Fuente</th></tr></thead>
-      <tbody id="ipoRows"></tbody>
-    </table></div>
-    <div class="alerts" id="titRows"></div>
-    <div><h2>Activos disponibles</h2><p class="note" style="margin-top:6px" id="etfNota"></p></div>
-    <div class="tbl"><table>
-      <thead><tr><th>Activo</th><th>Qué es</th><th class="r">Costo anual</th><th class="r">NVIDIA</th><th class="r">Rend. esperado</th><th class="r">Tendencia 10 a.</th><th class="r">Tendencia 20 a.</th><th class="r">Volatilidad</th><th class="r">Crisis 2022</th></tr></thead>
-      <tbody id="etfRows"></tbody>
-    </table></div>
-    <div class="read"><h3>Fuentes de datos</h3><div id="fuenteList" style="display:flex;flex-direction:column;gap:6px"></div></div>
-    <div class="read"><h3>Notas para elegir</h3><p><strong>Tendencia 20 años</strong>: el S&P 500 rindió 10,67% anual y el Nasdaq-100 15,3% con dividendos; es la referencia más realista para el largo plazo porque incluye las crisis de 2008, 2020 y 2022. <strong>Acciones sueltas</strong>: no se muestra su histórico a propósito: NVIDIA o Tesla multiplicaron su precio en la última década, pero repetirlo es improbable y elegir ganadoras después de que ganaron sesga la proyección. <strong>Cripto</strong>: se simula con los ETF al contado (IBIT para bitcoin, ETHA para ethereum), que se compran en el bróker como cualquier ETF; puede caer 70-80% como en 2022. <strong>Sin CFD ni apalancamiento</strong>: el simulador es para comprar y mantener; el trading con CFD es otro tema. QQQ y QQQM siguen el mismo índice: QQQM cuesta menos y su unidad es más barata. Muchos brókers venden fracciones, así que con USD 50 al mes se puede comprar cualquier activo. Si cambia de bróker, pida la transferencia de sus títulos (ACATS) en vez de vender.</p></div>
   </section>
 
   <!-- NOTIFICACIÓN -->
@@ -2433,8 +2431,8 @@ Información referencial, no constituye asesoría financiera.`;
  g.addEventListener('click',go); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});})();
 
 /* ===== pestañas ===== */
-const views=['variaciones','sdirm','empresas','recomendacion','etf','notificacion'];
-function show(v){ if(!views.includes(v)) v='variaciones';
+const views=['variaciones','sdirm','empresas','recomendacion','notificacion'];
+function show(v){ if(v==='etf') v='recomendacion'; if(!views.includes(v)) v='variaciones';
   views.forEach(x=>{document.getElementById('v-'+x).hidden=x!==v; document.getElementById('t-'+x).setAttribute('aria-selected',x===v);});
   try{ if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);}catch(e){}
 }
@@ -2449,7 +2447,7 @@ show((location.hash||'').slice(1));
 function show(t,b){msg.textContent=t;bar.hidden=false;up.hidden=!b;}
 if(!('serviceWorker' in navigator)){return;}
 navigator.serviceWorker.register('sw.js').then(function(reg){
-  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261203-senales');setTimeout(function(){bar.hidden=true},5000);});
+  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261203-reco');setTimeout(function(){bar.hidden=true},5000);});
   reg.addEventListener('updatefound',function(){var w=reg.installing;w&&w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller){show('Nueva versión disponible',true);up.onclick=function(){w.postMessage('skip');};}});});
   reg.update();
 }).catch(function(){});
