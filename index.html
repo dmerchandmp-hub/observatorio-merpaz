@@ -2718,17 +2718,19 @@ function renderCalc(){
   const R=[0,1,2].map(e=>simular(mix,monto,ap,m,e));
   const fijo=Object.entries(mix).every(([x])=>x==='dep'||x==='tb');
   const lab=['Pesimista','Base','Optimista'];
-  const cards=(fijo?[1]:[0,1,2]).map(e=>{const g=R[e].v-inv;return `<div class="${e===1?'base':''}"><span class="note">${fijo?'Rendimiento pactado':lab[e]}</span><span class="big ${cls(g)}">${g>=0?'+':'-'}USD ${fmt(Math.abs(g),0)}</span><span class="note num">Saldo final USD ${fmt(R[e].v,0)} · ${fmt(R[e].rm)}% anual</span></div>`}).join('');
+  const cards=(fijo?[1]:[0,1,2]).map(e=>{const g=R[e].v-inv;return `<div class="${e===1?'base':''}"><span class="note">${fijo?'Rendimiento pactado':lab[e]}</span><span class="big ${cls(g)}">${g>=0?'+':'-'}USD ${fmt(Math.abs(g),0)}</span><span class="num ${cls(g)}" style="font-weight:600">Retorno ${g>=0?'+':''}${fmt(inv>0?g/inv*100:0,1)}% en ${m} ${m===1?'mes':'meses'}</span><span class="note num">Saldo final USD ${fmt(R[e].v,0)} · ${fmt(R[e].rm)}% anual</span></div>`}).join('');
   const info=(t==='x'&&CALC_ACT[k])?(()=>{const o=CALC_ACT[k], a=o.a||{}, acc=o.precio?monto/o.precio:null;
    return `<div class="kv" style="border-top:0;padding-top:0"><span>Activo elegido</span><span>${k} · ${o.n}${o.interes?' (Sigo)':''}</span>
    <span>Tipo</span><span>${o.cat||'Acción'} · ${o.sec}</span>
    ${o.precio?`<span>Precio (${o.fp})</span><span>USD ${fmt(o.precio,o.precio>1000?0:2)}</span><span>Unidades que compra el monto inicial</span><span>${fmt(acc,acc<10?3:1)}</span>`:''}
    ${o.isr!=null?`<span>Nota ISR (pestaña Empresas)</span><span>${fmt(o.isr,0)}/100</span>`:''}
-   ${o.div?`<span>Dividendo anual estimado</span><span>${fmt(o.div)}% · USD ${fmt(monto*o.div/100,0)}</span>`:''}
-   ${a.obj!=null&&a.up!=null?`<span>Objetivo de analistas (${a.cons||'consenso'}, ${a.nA||'—'})</span><span>USD ${fmt(a.obj,2)} · ${a.up>0?'+':''}${fmt(a.up,0)}% → monto USD ${fmt(monto*(1+a.up/100),0)}</span>`:''}
+   ${o.div?`<span>Retorno por dividendo</span><span>${fmt(o.div)}% al año · USD ${fmt(monto*o.div/100,0)} al año</span>`:''}
+   ${a.obj!=null&&a.up!=null?`<span>Objetivo de analistas (${a.cons||'consenso'}, ${a.nA||'—'})</span><span>USD ${fmt(a.obj,2)}</span><span>Retorno si llega al objetivo (12 meses)</span><span class="${cls(a.up)}">${a.up>0?'+':''}${fmt(a.up,1)}% · ${a.up>=0?'+':'-'}USD ${fmt(Math.abs(monto*a.up/100),0)} → USD ${fmt(monto*(1+a.up/100),0)}</span>`:''}
    ${a.rsi!=null?`<span>RSI 14 días</span><span>${fmt(a.rsi,0)}${a.rsi<30?' · sobreventa':a.rsi>70?' · sobrecompra':''}</span>`:''}</div>`;})():'';
   $('#cOut').innerHTML=info+`<div class="scen" style="${fijo?'grid-template-columns:1fr':''}">${cards}</div>
    <div class="kv" style="border-top:0;padding-top:0"><span>Capital aportado en total</span><span>USD ${fmt(inv,0)}</span>
+   <span>Retorno esperado (escenario base)</span><span class="${cls(R[1].v-inv)}">${R[1].v>=inv?'+':''}${fmt(inv>0?(R[1].v/inv-1)*100:0,1)}% en ${m} ${m===1?'mes':'meses'} · ${fmt(R[1].rm,1)}% anual</span>
+   ${fijo?'':`<span>Rango de retorno (pesimista a optimista)</span><span>${fmt(inv>0?(R[0].v/inv-1)*100:0,1)}% a ${R[2].v>=inv?'+':''}${fmt(inv>0?(R[2].v/inv-1)*100:0,1)}%</span>`}
    ${Object.keys(mix).includes('dep')?`<span>Tasa BCE aplicada al depósito (${m} meses)</span><span>${fmt(tasaDep(m))}%</span>`:''}
    <span>Ganancia escenario base por mes, en promedio</span><span>USD ${fmt((R[1].v-inv)/m,0)}</span></div>
    <p class="note">Interés compuesto mensual. El depósito usa la tasa pasiva referencial del BCE para ese plazo; las Letras del Tesoro, una referencia cercana a la tasa de la Fed. Los escenarios de acciones, oro, energía y bonos con precio de mercado son supuestos de MERPAZ, no garantías. No incluye comisiones ni impuestos: consulte la retención aplicable en su banco o casa de valores.${t==='x'?' Acción, ETF o cripto sola: escenario base = rendimiento esperado de MERPAZ (o dividendo más su crecimiento en las empresas de dividendo) y pesimista/optimista = menos/más media volatilidad anual; el objetivo de analistas es su promedio a 12 meses y suele ser optimista. Una sola acción concentra el riesgo: puede caer mucho más que una cartera.':''}</p>`;
@@ -3099,7 +3101,7 @@ show((location.hash||'').slice(1));
 function show(t,b){msg.textContent=t;bar.hidden=false;up.hidden=!b;}
 if(!('serviceWorker' in navigator)){return;}
 navigator.serviceWorker.register('sw.js').then(function(reg){
-  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261207-0830');setTimeout(function(){bar.hidden=true},5000);});
+  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261207-0845');setTimeout(function(){bar.hidden=true},5000);});
   reg.addEventListener('updatefound',function(){var w=reg.installing;w&&w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller){show('Nueva versión disponible',true);up.onclick=function(){w.postMessage('skip');};}});});
   reg.update();
 }).catch(function(){});
