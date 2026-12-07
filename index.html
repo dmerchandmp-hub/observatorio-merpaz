@@ -2388,7 +2388,7 @@ footer a{color:var(--accent)}
           <label for="cMonto">Monto inicial (USD)<input id="cMonto" type="number" min="0" step="100" value="10000"></label>
           <label for="cAporte">Aporte mensual (USD)<input id="cAporte" type="number" min="0" step="50" value="0"></label>
           <label for="cPlazo">Plazo <output id="cPlazoOut" class="num">12 meses</output><input id="cPlazo" type="range" min="1" max="60" step="1" value="12"></label>
-          <label for="cDonde">Dónde invertir
+          <label for="cDonde">Dónde invertir (cartera, instrumento, acción o empresa)
             <select id="cDonde">
               <option value="p:conservador">Cartera conservadora</option>
               <option value="p:moderado" selected>Cartera moderada</option>
@@ -2398,6 +2398,8 @@ footer a{color:var(--accent)}
               <option value="i:ust">Solo bono Tesoro EE.UU. 10 años</option>
               <option value="i:ec35">Solo bono Ecuador 2035</option>
               <option value="i:spx">Solo S&amp;P 500</option>
+              <optgroup label="Acciones y empresas" id="cOptEmp"></optgroup>
+              <optgroup label="ETF y cripto" id="cOptEtf"></optgroup>
             </select>
           </label>
         </div>
@@ -2687,6 +2689,19 @@ document.querySelectorAll('#segPerfil button').forEach(b=>b.addEventListener('cl
 /* ===== CALCULADORA ===== */
 /* rendimiento anual supuesto por escenario [pesimista, base, optimista] en % */
 const ESC={tb:[D.tbills['13s'],D.tbills['13s'],D.tbills['13s']],ust:[1.5,last('ust10'),8],def:[-10,6,12],spx:[-20,5,15],oro:[-12,4,15],ec30:[0,7,10],ec35:[-10,9,18],ene:[-20,6,20]};
+/* Calculadora -> acción, empresa, ETF o cripto individual (se arma sola con "empresas", "etf" y "senales") */
+const CALC_ACT={};
+(()=>{const L=(D.etf&&D.etf.lista)||[], SA=(D.senales&&D.senales.activos)||{}, by=Object.fromEntries(L.map(e=>[e.t,e]));
+ const add=(t,o)=>{CALC_ACT[t]=o; const ex=by[t]; let b,s;
+  if(ex){b=ex.mu-ex.ter; s=ex.sig;} else {b=(o.div||0)+(o.crec!=null?o.crec:4); s=o.def?16:30;}
+  ESC['x:'+t]=[+(b-s/2).toFixed(1),+b.toFixed(1),+(b+s/2).toFixed(1)];};
+ (D.empresas||[]).forEach(e=>add(e.t,{n:e.n,sec:e.sec,precio:e.precio,fp:e.fp,div:e.div,isr:isrQ(e),interes:e.interes,crec:e.crec,def:!/Tecnolog|Ciber/.test(e.sec),a:SA[e.t]||null}));
+ L.filter(e=>e.cat!=='Acción'&&!CALC_ACT[e.t]).forEach(e=>{const a=SA[e.t]||(e.t==='QQQM'?null:null);add(e.t,{n:e.n,sec:e.tipo,precio:a?a.precio:null,fp:a?a.fp:'',a:a||null,cat:e.cat});});
+ const opt=(t,o)=>`<option value="x:${t}">${t} · ${o.n}${o.interes?' (Sigo)':''}</option>`;
+ const g1=document.getElementById('cOptEmp'), g2=document.getElementById('cOptEtf');
+ if(g1) g1.innerHTML=Object.entries(CALC_ACT).filter(([t,o])=>!o.cat).sort((a,b)=>(b[1].interes?1:0)-(a[1].interes?1:0)||b[1].isr-a[1].isr).map(([t,o])=>opt(t,o)).join('');
+ if(g2) g2.innerHTML=Object.entries(CALC_ACT).filter(([t,o])=>o.cat).map(([t,o])=>opt(t,o)).join('');
+})();
 function tasaDep(m){const P=D.plazos_bce;return m<=2?P[0][1]:m<=3?P[1][1]:m<=4?P[2][1]:m<=6?P[3][1]:m<12?P[4][1]:P[5][1];}
 function retAnual(key,m,e){return key==='dep'?tasaDep(m):ESC[key][e];}
 function simular(mix,monto,aporte,m,e){
@@ -2698,17 +2713,25 @@ function simular(mix,monto,aporte,m,e){
 function renderCalc(){
   const monto=Math.max(0,+$('#cMonto').value||0), ap=Math.max(0,+$('#cAporte').value||0), m=+$('#cPlazo').value;
   $('#cPlazoOut').textContent=m+(m===1?' mes':' meses')+(m>=12?' ('+fmt(m/12,1)+' años)':'');
-  const sel=$('#cDonde').value, [t,k]=sel.split(':'); const mix=t==='p'?PERF[k].a:{[k]:100};
+  const sel=$('#cDonde').value, [t,k]=sel.split(':'); const mix=t==='p'?PERF[k].a:t==='x'?{[sel]:100}:{[k]:100};
   const inv=monto+ap*Math.max(0,m-1);
   const R=[0,1,2].map(e=>simular(mix,monto,ap,m,e));
   const fijo=Object.entries(mix).every(([x])=>x==='dep'||x==='tb');
   const lab=['Pesimista','Base','Optimista'];
   const cards=(fijo?[1]:[0,1,2]).map(e=>{const g=R[e].v-inv;return `<div class="${e===1?'base':''}"><span class="note">${fijo?'Rendimiento pactado':lab[e]}</span><span class="big ${cls(g)}">${g>=0?'+':'-'}USD ${fmt(Math.abs(g),0)}</span><span class="note num">Saldo final USD ${fmt(R[e].v,0)} · ${fmt(R[e].rm)}% anual</span></div>`}).join('');
-  $('#cOut').innerHTML=`<div class="scen" style="${fijo?'grid-template-columns:1fr':''}">${cards}</div>
+  const info=(t==='x'&&CALC_ACT[k])?(()=>{const o=CALC_ACT[k], a=o.a||{}, acc=o.precio?monto/o.precio:null;
+   return `<div class="kv" style="border-top:0;padding-top:0"><span>Activo elegido</span><span>${k} · ${o.n}${o.interes?' (Sigo)':''}</span>
+   <span>Tipo</span><span>${o.cat||'Acción'} · ${o.sec}</span>
+   ${o.precio?`<span>Precio (${o.fp})</span><span>USD ${fmt(o.precio,o.precio>1000?0:2)}</span><span>Unidades que compra el monto inicial</span><span>${fmt(acc,acc<10?3:1)}</span>`:''}
+   ${o.isr!=null?`<span>Nota ISR (pestaña Empresas)</span><span>${fmt(o.isr,0)}/100</span>`:''}
+   ${o.div?`<span>Dividendo anual estimado</span><span>${fmt(o.div)}% · USD ${fmt(monto*o.div/100,0)}</span>`:''}
+   ${a.obj!=null&&a.up!=null?`<span>Objetivo de analistas (${a.cons||'consenso'}, ${a.nA||'—'})</span><span>USD ${fmt(a.obj,2)} · ${a.up>0?'+':''}${fmt(a.up,0)}% → monto USD ${fmt(monto*(1+a.up/100),0)}</span>`:''}
+   ${a.rsi!=null?`<span>RSI 14 días</span><span>${fmt(a.rsi,0)}${a.rsi<30?' · sobreventa':a.rsi>70?' · sobrecompra':''}</span>`:''}</div>`;})():'';
+  $('#cOut').innerHTML=info+`<div class="scen" style="${fijo?'grid-template-columns:1fr':''}">${cards}</div>
    <div class="kv" style="border-top:0;padding-top:0"><span>Capital aportado en total</span><span>USD ${fmt(inv,0)}</span>
    ${Object.keys(mix).includes('dep')?`<span>Tasa BCE aplicada al depósito (${m} meses)</span><span>${fmt(tasaDep(m))}%</span>`:''}
    <span>Ganancia escenario base por mes, en promedio</span><span>USD ${fmt((R[1].v-inv)/m,0)}</span></div>
-   <p class="note">Interés compuesto mensual. El depósito usa la tasa pasiva referencial del BCE para ese plazo; las Letras del Tesoro, una referencia cercana a la tasa de la Fed. Los escenarios de acciones, oro, energía y bonos con precio de mercado son supuestos de MERPAZ, no garantías. No incluye comisiones ni impuestos: consulte la retención aplicable en su banco o casa de valores.</p>`;
+   <p class="note">Interés compuesto mensual. El depósito usa la tasa pasiva referencial del BCE para ese plazo; las Letras del Tesoro, una referencia cercana a la tasa de la Fed. Los escenarios de acciones, oro, energía y bonos con precio de mercado son supuestos de MERPAZ, no garantías. No incluye comisiones ni impuestos: consulte la retención aplicable en su banco o casa de valores.${t==='x'?' Acción, ETF o cripto sola: escenario base = rendimiento esperado de MERPAZ (o dividendo más su crecimiento en las empresas de dividendo) y pesimista/optimista = menos/más media volatilidad anual; el objetivo de analistas es su promedio a 12 meses y suele ser optimista. Una sola acción concentra el riesgo: puede caer mucho más que una cartera.':''}</p>`;
 }
 ['cMonto','cAporte','cPlazo','cDonde'].forEach(id=>document.getElementById(id).addEventListener('input',renderCalc));
 renderCalc();
@@ -3076,7 +3099,7 @@ show((location.hash||'').slice(1));
 function show(t,b){msg.textContent=t;bar.hidden=false;up.hidden=!b;}
 if(!('serviceWorker' in navigator)){return;}
 navigator.serviceWorker.register('sw.js').then(function(reg){
-  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261207-0755');setTimeout(function(){bar.hidden=true},5000);});
+  navigator.serviceWorker.ready.then(function(){show('Lista para usar sin conexión · versión 20261207-0830');setTimeout(function(){bar.hidden=true},5000);});
   reg.addEventListener('updatefound',function(){var w=reg.installing;w&&w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller){show('Nueva versión disponible',true);up.onclick=function(){w.postMessage('skip');};}});});
   reg.update();
 }).catch(function(){});
