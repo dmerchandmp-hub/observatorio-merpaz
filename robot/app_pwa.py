@@ -20,12 +20,20 @@ tail=f'''<div id="appbar" hidden><span id="appmsg"></span><button id="appupd" hi
 (function(){{var bar=document.getElementById('appbar'),msg=document.getElementById('appmsg'),up=document.getElementById('appupd');
 function show(t,b){{msg.textContent=t;bar.hidden=false;up.hidden=!b;}}
 if(!('serviceWorker' in navigator)){{return;}}
-navigator.serviceWorker.register('sw.js').then(function(reg){{
+var VER='{ver}',recargado=false;
+function revisar(reg){{try{{reg&&reg.update();}}catch(e){{}}
+  fetch('sw.js?t='+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.text();}}).then(function(t){{var m=t.match(/observatorio-merpaz-([0-9-]+)/);
+    var ya='';try{{ya=sessionStorage.getItem('mpz-recarga')||'';}}catch(e){{}}
+    if(m&&m[1]!==VER&&!recargado&&ya!==m[1]){{recargado=true;try{{sessionStorage.setItem('mpz-recarga',m[1]);}}catch(e){{}}show('Actualizando a la versión '+m[1]+'…');setTimeout(function(){{location.reload();}},600);}}}}).catch(function(){{}});}}
+navigator.serviceWorker.register('sw.js',{{updateViaCache:'none'}}).then(function(reg){{
   navigator.serviceWorker.ready.then(function(){{show('Lista para usar sin conexión · versión {ver}');setTimeout(function(){{bar.hidden=true}},5000);}});
-  reg.addEventListener('updatefound',function(){{var w=reg.installing;w&&w.addEventListener('statechange',function(){{if(w.state==='installed'&&navigator.serviceWorker.controller){{show('Nueva versión disponible',true);up.onclick=function(){{w.postMessage('skip');}};}}}});}});
-  reg.update();
+  reg.addEventListener('updatefound',function(){{var w=reg.installing;w&&w.addEventListener('statechange',function(){{if(w.state==='installed'&&navigator.serviceWorker.controller){{show('Actualizando…');w.postMessage('skip');}}}});}});
+  revisar(reg);
+  document.addEventListener('visibilitychange',function(){{if(document.visibilityState==='visible')revisar(reg);}});
+  window.addEventListener('focus',function(){{revisar(reg);}});
+  setInterval(function(){{revisar(reg);}},30*60*1000);
 }}).catch(function(){{}});
-navigator.serviceWorker.addEventListener('controllerchange',function(){{location.reload();}});
+navigator.serviceWorker.addEventListener('controllerchange',function(){{if(recargado)return;recargado=true;location.reload();}});
 window.addEventListener('offline',function(){{show('Sin conexión · mostrando el último reporte guardado');}});
 window.addEventListener('online',function(){{bar.hidden=true;}});
 }})();
@@ -35,11 +43,11 @@ man={"name":"Observatorio de Inversión MERPAZ","short_name":"Observatorio","des
 open(os.path.join(out,'manifest.webmanifest'),'w',encoding='utf8').write(json.dumps(man,ensure_ascii=False))
 sw=f"""const CACHE='observatorio-merpaz-{ver}';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
-self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))}});
+self.addEventListener('install',e=>{{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{{cache:'reload'}})))))}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
 self.addEventListener('message',e=>{{if(e.data==='skip')self.skipWaiting()}});
 self.addEventListener('fetch',e=>{{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
- if(e.request.mode==='navigate'||u.pathname.endsWith('/index.html')){{e.respondWith(fetch(e.request).then(res=>{{const cp=res.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp));return res}}).catch(()=>caches.match('./index.html')));return}}
+ if(e.request.mode==='navigate'||u.pathname.endsWith('/index.html')){{e.respondWith(fetch(e.request.url,{{cache:'no-store'}}).then(res=>{{const cp=res.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp));return res}}).catch(()=>caches.match('./index.html')));return}}
  e.respondWith(caches.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request).then(res=>{{if(res.ok||res.type==='opaque'){{const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp))}}return res}})))}});
 """
 open(os.path.join(out,'sw.js'),'w',encoding='utf8').write(sw)
